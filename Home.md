@@ -40,13 +40,13 @@ Contrail will create separate nova availability zone (nova/docker) for compute n
 
 
 ## Nova Docker FAQS
-1.Why the docker containers VNC console is not accessible?
+1. Why the docker containers VNC console is not accessible?
 
-  Console access is not supported in nova docker, Refer https://bugs.launchpad.net/nova-docker/+bug/1321818
+   Console access is not supported in nova docker, Refer https://bugs.launchpad.net/nova-docker/+bug/1321818
 
-2.Why am I not able to launch docker container when the image name mismatch between ‘docker images’ and ‘glance image-list’?
+2. Why am I not able to launch docker container when the image name mismatch between ‘docker images’ and ‘glance image-list’?
 
-  Docker images needs to be saved in glance in the same name as it is listed in the ‘docker images’ command,
-  because the nova docker will  get the image name from glance and will actually use it from the image saved in 
-  the docker, mismatch in names will cause failure in launching docker containers.
+   Docker images needs to be saved in glance in the same name as it is listed in the ‘docker images’ command,
+   because the nova docker will  get the image name from glance and will actually use it from the image saved in 
+   the docker, mismatch in names will cause failure in launching docker containers.
 
