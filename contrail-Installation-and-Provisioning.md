@@ -23,35 +23,6 @@ The roles are run on multiple servers in an operating installation. A single nod
 
 ## Installing the Contrail Packages, Part One (CentOS or Ubuntu)
 
-This procedure includes instructions for installing Contrail for either a CentOS-based system or 
-an Ubuntu-based system. In each step, be sure to follow the instructions for your operating system type.
-
-### CentOS Systems
-
-Contrail packages are provided in an RPM file with the format: contrail-install-packages-x.x-xxx~openstack_version.el6.noarch.rpm,  
-where  xx-xxx~openstack_version ​ represents the release number, build number, 
-and OpenStack common version name (such as Havana or Icehouse) for the included Contrail install packages.
-
-If you already have a compatible operating system installed, you can choose to copy only the Contrail packages after the base operating system installation is complete. The base operating system can be installed 
-using netboot or a USB, using installation instructions for that operating system.
-
-### Ubuntu Systems
-
-Contrail packages for Ubuntu are provided ​only as packages in a Debian file of the format: contrail-install-packages-1.xx-xxx~openstack_version_all.deb,
-where xx-xxx~openstack_version represents the release number, build number, 
-and OpenStack common version name (such as Havana or Icehouse) for the included Contrail install packages.
-
-It is expected that you already have a compatible Ubuntu operating system installed, 
-such as Ubuntu 12.04.3 LTS, kernel version - 3.13.0-34 generic before installing contrail packages.
-
-Note: the stock kernel version as part of 12.04.3 or 12.04.4 LTS is older than 3.13.0-34. 
-In such cases, the following Fabric task can be used to upgrade the kernel version to 3.13.0-34 in all nodes.
-
-    cd /opt/contrail/utils; fab upgrade_kernel_all
-    Note: For more detail refer to section: Installing the Contrail Packages, Part Two.
-
-### Installing Contrail Packages for CentOS or Ubuntu
-
 This procedure provides instructions for installing Contrail packages onto either a CentOS-based system or
 an Ubuntu-based system. Ensure that a compatible base operating system has been installed, 
 using the installation instructions for that system.
@@ -60,6 +31,9 @@ Download the appropriate Contrail install packages file
     
     CentOS: contrail-install-packages-1.xx-xxx~openstack_version.el6.noarch.rpm
     Ubuntu: contrail-install-packages-1.xx-xxx~openstack_version_all.deb
+
+where xx-xxx~openstack_version represents the release number, build number, and OpenStack common 
+version name (such as Havana or Icehouse)
     
 Copy the downloaded Contrail install package file to /tmp directory on the first config node in your cluster.
 
