@@ -85,7 +85,7 @@ For a list of all available Fabric commands, refer to the file /opt/contrail/uti
 This procedure assumes that you have first completed the following procedures:
 
 * [Installing the Contrail Packages, Part One (CentOS or Ubuntu)](https://github.com/Juniper/contrail-fabric-utils/wiki/contrail-Installation-and-Provisioning#installing-the-contrail-packages-part-one-centos-or-ubuntu)
-* Populating the Testbed Definitions Files
+* [Populating the Testbed Definitions Files](https://github.com/Juniper/contrail-fabric-utils/wiki/contrail-Installation-and-Provisioning#populating-the-testbed-definitions-file)
 
 Ensure that the testbed.py file has been created and populated with information specific to your cluster at /opt/contrail/utils/fabfile/testbeds.
 
