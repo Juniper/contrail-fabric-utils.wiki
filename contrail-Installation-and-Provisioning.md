@@ -1,10 +1,13 @@
 # Installation and Provisioning Roles
 
-This section describes how to install the Contrail Controller software on multiple servers and run the provisioning roles on multiple servers.
+This section describes how to install the Contrail Controller software on multiple servers and 
+run the provisioning roles on multiple servers.
 
 ## Installation Overview
 
-The Contrail Controller is typically installed on multiple servers. The base software image is installed on all servers to be used, then provisioning scripts are run that launch role-based components of the software.
+The Contrail Controller is typically installed on multiple servers. The base software image 
+is installed on all servers to be used, then provisioning scripts are run that launch role-based 
+components of the software.
 
 The roles used for the installed system include:
 
@@ -21,22 +24,26 @@ The roles are run on multiple servers in an operating installation. A single nod
 ## Installing the Contrail Packages, Part Two (CentOS or Unbuntu) --- Installing on the Remaining Machines
 ### Preinstallation Checklist
 
-Note: This procedure assumes that you have first completed the following procedures:
+This procedure assumes that you have first completed the following procedures:
 
-    Installing the Contrail Packages, Part One (CentOS or Ubuntu)
-    Populating the Testbed Definitions Files
+* Installing the Contrail Packages, Part One (CentOS or Ubuntu)
+* Populating the Testbed Definitions Files
 
 And the following system tasks are accomplished:
 
-    All of the servers are time synced.
-    All servers can ping from one to another, both on management and on data and control, if part of the system.
-    All servers can ssh and scp between one another.
-    All host names are resolvable.
-    If using CentOS or RHEL, SELinux has been disabled (/etc/sysconfig/selinux).
+* All of the servers are time synced.
+* All servers can ping from one to another, both on management and on data and control, if part of the system.
+* All servers can ssh and scp between one another.
+* All host names are resolvable.
+* If using CentOS or RHEL, SELinux has been disabled (/etc/sysconfig/selinux).
 
-Each step in this procedure contains instructions for installing on a CentOS system or an Ubuntu system. Be sure to follow the instructions specific to your operating system.
+Each step in this procedure contains instructions for installing on a CentOS system or an Ubuntu system. 
+Be sure to follow the instructions specific to your operating system.
 
-To copy and install Contrail packages on the remaining machines in your cluster, you can use scp and yum localinstall on the first server (for CentOS) or scp and dpkg -i (for Ubuntu), as in Installing the Contrail Packages, Part One, or you can use a Fabric utility to copy onto all machines at once, as in the following:
+To copy and install Contrail packages on the remaining machines in your cluster, 
+you can use scp and yum localinstall on the first server (for CentOS) or 
+scp and dpkg -i (for Ubuntu), as in Installing the Contrail Packages Part One or 
+you can use a Fabric utility to copy onto all machines at once, as in the following:
 
 Ensure that the testbed.py file has been created and populated with information specific to your cluster at /opt/contrail/utils/fabfile/testbeds.
 
@@ -47,13 +54,16 @@ Run Fabric commands to install packages as follows:
     Ubuntu: /opt/contrail/utils/fab install_pkg_all:/tmp/contrail-install-packages-1.xx-xxx~openstack_version_all.deb 
 
 Ubuntu: The recommended Kernel version for Ubuntu based system is 3.13.0-34. Nodes can be upgraded to kernel version 3.13.0-34 using below fabric-utils command​:
+
     fab  upgrade_kernel_all
 Note: This step upgrades the kernel version to 3.13.0-34 in all nodes and performs reboot. Reconnect to perform remaining tasks. ​
     
 To install the required Contrail packages in each node of the cluster:
+
     fab install_contrail
 
 To install Contrail with an already existing OpenStack node provisioned by users:
+
     fab install_without_openstack     
     # Script will install nova-compute in the compute node
     or
@@ -61,12 +71,15 @@ To install Contrail with an already existing OpenStack node provisioned by users
     # User installs nova-compute in the compute node
     
 If your installation has multiple interfaces (see Multiple Interface Support), run setup_interface:
+
     fab setup_interface
     
 Provision the entire cluster:
+
     fab setup_all
 
 To provision Contrail with an existing OpenStack node node provisioned by users, use one of the following:
+
     fab setup_without_openstack            
     # Script provisions vrouter and nova-compute services in the compute nodes and the compute nodes are rebooted on completion
     or
