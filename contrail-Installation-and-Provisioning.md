@@ -99,7 +99,7 @@ Note: Fab commands are always run from /opt/contrail/utils/.
     CentOS: /opt/contrail/utils/fab install_pkg_all:/tmp/contrail-install-packages-1.xx-xxx~openstack_version​.el6.noarch.rpm
     Ubuntu: /opt/contrail/utils/fab install_pkg_all:/tmp/contrail-install-packages-1.xx-xxx~openstack_version_all.deb 
 
-2, Ubuntu: The recommended Kernel version for Ubuntu based system is 3.13.0-34. Nodes can be upgraded to kernel version 3.13.0-34 using below fabric-utils command​:
+2. Ubuntu: The recommended Kernel version for Ubuntu based system is 3.13.0-34. Nodes can be upgraded to kernel version 3.13.0-34 using below fabric-utils command​:
 
     fab  upgrade_kernel_all
 Note: This step upgrades the kernel version to 3.13.0-34 in all nodes and performs reboot. Reconnect to perform remaining tasks. ​
