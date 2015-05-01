@@ -11,7 +11,7 @@ components of the software.
 
 The roles used for the installed system include:
 
-    **cfgm **— Runs Contrail configuration manager (config-node)
+    **cfgm** — Runs Contrail configuration manager (config-node)
     **collector ** — Runs monitoring and analytics services
     **compute ** — Runs vRouter service and launches tenant virtual machines (VMs)
     **control ** — Runs the control plane service
