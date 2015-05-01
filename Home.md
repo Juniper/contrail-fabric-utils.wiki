@@ -39,7 +39,7 @@ Contrail will create separate nova availability zone (nova/docker) for compute n
     host7$ nova boot --flavor 1 --nic net-id=<netId> --image <imageId> --availability-zone nova/docker <dockerContainerName>
 
 
-## Nova Docker FAQS
+## FAQS
 1. Why the docker containers VNC console is not accessible?
 
    Console access is not supported in nova docker, Refer https://bugs.launchpad.net/nova-docker/+bug/1321818
