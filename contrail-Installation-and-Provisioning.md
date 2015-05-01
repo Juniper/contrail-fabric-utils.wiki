@@ -74,10 +74,10 @@ Installing the Contrail Packages, Part Two, to launch the role-based installatio
 
 You can view example testbed files on any node in the controller at:
 
-    /opt/contrail/utils/fabfile/testbeds/testbed_multibox_example.py for a multiple server system
-    /opt/contrail/utils/fabfile/testbeds/testbed_singlebox_example.py for a single server system
+    /opt/contrail/utils/fabfile/testbeds/[testbed_multibox_example.py](https://github.com/Juniper/contrail-fabric-utils/blob/master/fabfile/testbeds/testbed_multibox_example.py) for a multiple server system
+    /opt/contrail/utils/fabfile/testbeds/[testbed_singlebox_example.py](https://github.com/Juniper/contrail-fabric-utils/blob/master/fabfile/testbeds/testbed_singlebox_example.py) for a single server system
 
-For a list of all available Fabric commands, refer to the file /opt/contrail/utils/README.fabric​
+For a list of all available Fabric commands, refer to the file /opt/contrail/utils/[README.fabric​](https://github.com/Juniper/contrail-fabric-utils/blob/master/README)​
 
 ## Installing the Contrail Packages, Part Two (CentOS or Unbuntu) --- Installing on the Remaining Machines
 ### Preinstallation Checklist
