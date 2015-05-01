@@ -11,10 +11,10 @@ components of the software.
 
 The roles used for the installed system include:
 
-    **cfgm** — Runs Contrail configuration manager (config-node)
-    **collector** — Runs monitoring and analytics services
-    **compute** — Runs vRouter service and launches tenant virtual machines (VMs)
-    **control** — Runs the control plane service
+    **cfgm **— Runs Contrail configuration manager (config-node)
+    **collector ** — Runs monitoring and analytics services
+    **compute ** — Runs vRouter service and launches tenant virtual machines (VMs)
+    **control ** — Runs the control plane service
     **database** — Runs analytics and configuration database services
     **openstack** — Runs OpenStack services such as Nova, Quantum, and the like
     **webui** — Runs the administrator web-based user interface service
@@ -29,21 +29,21 @@ using the installation instructions for that system.
 
 1. Download the appropriate Contrail install packages file 
     
-        **CentOS:** contrail-install-packages-1.xx-xxx~openstack_version.el6.noarch.rpm
-        **Ubuntu:** contrail-install-packages-1.xx-xxx~openstack_version_all.deb
+        **CentOS: ** contrail-install-packages-1.xx-xxx~openstack_version.el6.noarch.rpm
+        **Ubuntu: ** contrail-install-packages-1.xx-xxx~openstack_version_all.deb
 
    where xx-xxx~openstack_version represents the release number, build number, and OpenStack common 
    version name (such as Havana or Icehouse)
     
 2. Copy the downloaded Contrail install package file to /tmp directory on the first config node in your cluster.
 
-        **CentOS:** scp <id@server>:/path/to/contrail-install-packages-1.x-xxx~openstack_version.el6.noarch.rpm /tmp
-        **Ubuntu:** scp <id@server>:/path/to/contrail-install-packages-1.xx-xxx~openstack_version_all.deb /tmp  
+        **CentOS: ** scp <id@server>:/path/to/contrail-install-packages-1.x-xxx~openstack_version.el6.noarch.rpm /tmp
+        **Ubuntu: ** scp <id@server>:/path/to/contrail-install-packages-1.xx-xxx~openstack_version_all.deb /tmp  
 
 3. Install the Contrail packages,
 
-        CentOS:yum --disablerepo=* localinstall /tmp/contrail-install-packages-1.x-xxx~openstack_version.el6.noarch
-        Ubuntu:dpkg -i /tmp/contrail-install-packages-1.xx-xxx~openstack_version_all.deb 
+        **CentOS: **yum --disablerepo=* localinstall /tmp/contrail-install-packages-1.x-xxx~openstack_version.el6.noarch
+        **Ubuntu: **dpkg -i /tmp/contrail-install-packages-1.xx-xxx~openstack_version_all.deb 
 
 4. Run the setup.sh script. This step will create the Contrail packages repository as well as the Fabric 
 utilities (located in /opt/contrail/utils ) needed for provisioning:
@@ -52,7 +52,7 @@ utilities (located in /opt/contrail/utils ) needed for provisioning:
 
 5. Populate the testbed.py definitions file, see Populating the Testbed Definitions File. 
 
-   Note: As of Contrail Release 1.10, the Apache ZooKeeper resides on the database node. 
+   **Note: ** As of Contrail Release 1.10, the Apache ZooKeeper resides on the database node. 
          Because a ZooKeeper ensemble operates most effectively with an uneven number of nodes, 
          it is required to have an uneven number (3, 5, 7, and so on) of database nodes in a Contrail system.
 
@@ -87,18 +87,18 @@ And the following system tasks are accomplished:
 
 Ensure that the testbed.py file has been created and populated with information specific to your cluster at /opt/contrail/utils/fabfile/testbeds.
 
-**Note:** Fab commands are always run from /opt/contrail/utils/.
+**Note: ** Fab commands are always run from /opt/contrail/utils/.
 
 1. Run Fabric commands to install packages as follows:
 
-        **CentOS:** /opt/contrail/utils/fab install_pkg_all:/tmp/contrail-install-packages-1.xx-xxx~openstack_version​.el6.noarch.rpm
-        **Ubuntu:** /opt/contrail/utils/fab install_pkg_all:/tmp/contrail-install-packages-1.xx-xxx~openstack_version_all.deb 
+        **CentOS: ** /opt/contrail/utils/fab install_pkg_all:/tmp/contrail-install-packages-1.xx-xxx~openstack_version​.el6.noarch.rpm
+        **Ubuntu: ** /opt/contrail/utils/fab install_pkg_all:/tmp/contrail-install-packages-1.xx-xxx~openstack_version_all.deb 
 
-2. **Ubuntu:** The recommended Kernel version for Ubuntu based system is 3.13.0-34. Nodes can be upgraded to kernel version 3.13.0-34 using below fabric-utils command​:
+2. **Ubuntu: ** The recommended Kernel version for Ubuntu based system is 3.13.0-34. Nodes can be upgraded to kernel version 3.13.0-34 using below fabric-utils command​:
 
         fab  upgrade_kernel_all
 
-   **Note:** This step upgrades the kernel version to 3.13.0-34 in all nodes and performs reboot. 
+   **Note: ** This step upgrades the kernel version to 3.13.0-34 in all nodes and performs reboot. 
          Reconnect to perform remaining tasks. ​
     
 3. To install the required Contrail packages in each node of the cluster:
