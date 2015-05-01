@@ -27,7 +27,7 @@ This procedure provides instructions for installing Contrail packages onto eithe
 an Ubuntu-based system. Ensure that a compatible base operating system has been installed, 
 using the installation instructions for that system.
 
-Download the appropriate Contrail install packages file 
+1. Download the appropriate Contrail install packages file 
     
     CentOS: contrail-install-packages-1.xx-xxx~openstack_version.el6.noarch.rpm
     Ubuntu: contrail-install-packages-1.xx-xxx~openstack_version_all.deb
@@ -35,22 +35,22 @@ Download the appropriate Contrail install packages file
 where xx-xxx~openstack_version represents the release number, build number, and OpenStack common 
 version name (such as Havana or Icehouse)
     
-Copy the downloaded Contrail install package file to /tmp directory on the first config node in your cluster.
+2. Copy the downloaded Contrail install package file to /tmp directory on the first config node in your cluster.
 
     CentOS: scp <id@server>:/path/to/contrail-install-packages-1.x-xxx~openstack_version.el6.noarch.rpm /tmp
     Ubuntu: scp <id@server>:/path/to/contrail-install-packages-1.xx-xxx~openstack_version_all.deb /tmp  
 
-Install the Contrail packages,
+3. Install the Contrail packages,
 
     CentOS:yum --disablerepo=* localinstall /tmp/contrail-install-packages-1.x-xxx~openstack_version.el6.noarch
     Ubuntu:dpkg -i /tmp/contrail-install-packages-1.xx-xxx~openstack_version_all.deb 
 
-Run the setup.sh script. This step will create the Contrail packages repository as well as the Fabric 
+4. Run the setup.sh script. This step will create the Contrail packages repository as well as the Fabric 
 utilities (located in /opt/contrail/utils ) needed for provisioning:
 
     cd /opt/contrail/contrail_packages;   ./setup.sh  
 
-Populate the testbed.py definitions file, see Populating the Testbed Definitions File. 
+5. Populate the testbed.py definitions file, see Populating the Testbed Definitions File. 
 
 Note: As of Contrail Release 1.10, the Apache ZooKeeper resides on the database node. Because a ZooKeeper ensemble operates most effectively with an uneven number of nodes, it is required to have an uneven number (3, 5, 7, and so on) of database nodes in a Contrail system.
 
@@ -94,21 +94,21 @@ you can use a Fabric utility to copy onto all machines at once, as in the follow
 Ensure that the testbed.py file has been created and populated with information specific to your cluster at /opt/contrail/utils/fabfile/testbeds.
 
 Note: Fab commands are always run from /opt/contrail/utils/.
-Run Fabric commands to install packages as follows:
+1. Run Fabric commands to install packages as follows:
 
     CentOS: /opt/contrail/utils/fab install_pkg_all:/tmp/contrail-install-packages-1.xx-xxx~openstack_version​.el6.noarch.rpm
     Ubuntu: /opt/contrail/utils/fab install_pkg_all:/tmp/contrail-install-packages-1.xx-xxx~openstack_version_all.deb 
 
-Ubuntu: The recommended Kernel version for Ubuntu based system is 3.13.0-34. Nodes can be upgraded to kernel version 3.13.0-34 using below fabric-utils command​:
+2, Ubuntu: The recommended Kernel version for Ubuntu based system is 3.13.0-34. Nodes can be upgraded to kernel version 3.13.0-34 using below fabric-utils command​:
 
     fab  upgrade_kernel_all
 Note: This step upgrades the kernel version to 3.13.0-34 in all nodes and performs reboot. Reconnect to perform remaining tasks. ​
     
-To install the required Contrail packages in each node of the cluster:
+3. To install the required Contrail packages in each node of the cluster:
 
     fab install_contrail
 
-To install Contrail with an already existing OpenStack node provisioned by users:
+  To install Contrail with an already existing OpenStack node provisioned by users:
 
     fab install_without_openstack     
     # Script will install nova-compute in the compute node
@@ -116,15 +116,15 @@ To install Contrail with an already existing OpenStack node provisioned by users
     fab install_without_openstack:manage_nova_compute=no  
     # User installs nova-compute in the compute node
     
-If your installation has multiple interfaces (see Multiple Interface Support), run setup_interface:
+4. If your installation has multiple interfaces (see Multiple Interface Support), run setup_interface:
 
     fab setup_interface
     
-Provision the entire cluster:
+5. Provision the entire cluster:
 
     fab setup_all
 
-To provision Contrail with an existing OpenStack node node provisioned by users, use one of the following:
+  To provision Contrail with an existing OpenStack node node provisioned by users, use one of the following:
 
     fab setup_without_openstack            
     # Script provisions vrouter and nova-compute services in the compute nodes and the compute nodes are rebooted on completion
