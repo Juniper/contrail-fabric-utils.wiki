@@ -23,7 +23,7 @@ And to deploy nova DockerDriver in host7 and deploy the host6 and host7 with def
         host7 : ‘docker’,
     }
 
-With this settings in testbed.py follow the steps in Installing the Contrail Packages, Part Two, to get the compute7 deployed with Nova DockerDriver.
+With this settings in testbed.py follow the steps in [Contrail installation and Provisioning](https://github.com/Juniper/contrail-fabric-utils/wiki/contrail-Installation-and-Provisioning), to get the compute7 deployed with Nova DockerDriver.
 
 ## Saving docker images to glance
 Docker images needs to be pulled and added to the glance from the compute node (host7) which is deployed with DockerDriver.
