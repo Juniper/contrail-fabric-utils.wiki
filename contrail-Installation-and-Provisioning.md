@@ -42,7 +42,7 @@ using the installation instructions for that system.
         CentOS: contrail-install-packages-1.xx-xxx~openstack_version.el6.noarch.rpm
         Ubuntu: contrail-install-packages-1.xx-xxx~openstack_version_all.deb
 
-   where xx-xxx~openstack_version represents the release number, build number, and OpenStack common 
+   **Note:** where xx-xxx~openstack_version represents the release number, build number, and OpenStack common 
    version name (such as Havana or Icehouse)
     
 2. Copy the downloaded Contrail install package file to /tmp directory on the first config node in your cluster.
