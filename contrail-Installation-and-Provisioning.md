@@ -62,7 +62,7 @@ utilities (located in /opt/contrail/utils ) needed for provisioning:
 
 5. Populate the testbed.py definitions file, see Populating the Testbed Definitions File. 
 
-   Note: As of Contrail Release 1.10, the Apache ZooKeeper resides on the database node. 
+   **Note:** As of Contrail Release 1.10, the Apache ZooKeeper resides on the database node. 
          Because a ZooKeeper ensemble operates most effectively with an uneven number of nodes, 
          it is required to have an uneven number (3, 5, 7, and so on) of database nodes in a Contrail system.
 
@@ -89,18 +89,18 @@ This procedure assumes that you have first completed the following procedures:
 
 Ensure that the testbed.py file has been created and populated with information specific to your cluster at /opt/contrail/utils/fabfile/testbeds.
 
-**Note: ** Fab commands are always run from /opt/contrail/utils/.
+**Note:** Fab commands are always run from /opt/contrail/utils/.
 
 1. Run Fabric commands to install packages as follows:
 
         CentOS: /opt/contrail/utils/fab install_pkg_all:/tmp/contrail-install-packages-1.xx-xxx~openstack_version​.el6.noarch.rpm
         Ubuntu: /opt/contrail/utils/fab install_pkg_all:/tmp/contrail-install-packages-1.xx-xxx~openstack_version_all.deb 
 
-2. Ubuntu: The recommended Kernel version for Ubuntu based system is 3.13.0-34. Nodes can be upgraded to kernel version 3.13.0-34 using below fabric-utils command​:
+2. **Ubuntu:** The recommended Kernel version for Ubuntu based system is 3.13.0-34. Nodes can be upgraded to kernel version 3.13.0-34 using below fabric-utils command​:
 
         fab  upgrade_kernel_all
 
-   Note: This step upgrades the kernel version to 3.13.0-34 in all nodes and performs reboot. 
+   **Note:** This step upgrades the kernel version to 3.13.0-34 in all nodes and performs reboot. 
          Reconnect to perform remaining tasks. ​
     
 3. To install the required Contrail packages in each node of the cluster:
