@@ -119,7 +119,7 @@ Execute below fab task to setup the nodes based on its roles
 
 Note:
 
-This wiki just explains provisioning in when using TGZ. However we suggest to go through our TechWiki to acquire further knowledge on provisioning.
+This wiki just explains provisioning using TGZ. However we suggest to go through our TechWiki to acquire further knowledge on provisioning.
 
 
 
