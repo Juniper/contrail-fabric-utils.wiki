@@ -6,7 +6,7 @@ TGZ files contains list of packages required for contrail installation. They're 
 This TGZ includes TGZ files which in turn contains packages required for contrail cloud installation, basically a complete version of contrail installation
 
 ##### contrail-networking TGZ: (Without Contrail-Openstack)
-This is similar to contrail-cloud TGZ except that it does not contain openstack related packages and contrail installation will openstack packages
+This is similar to contrail-cloud TGZ except that it does not contain openstack related packages and contrail installation will presume openstack packages
 either pre-installed by users or retrieves openstack packages from repos configured by users.
 
 
@@ -51,17 +51,22 @@ Contrail-installer-packages contains contrail-fabric-utils packages plus third p
 4. Execute /opt/contrail/contrail-installer-packages/setup.sh. setup.sh will create a local repo containing packages required for contrail-fabric-utils and local repo creation as well as installation of contrail-fabric-utils.
 
 ###### Testbed configuration
-contrail-installer-packages installation followed by setup.sh execution would have installed python-fabric plus contrail-fabric-utils and other dependent packages. Now a testbed.py needs to be configured so contrail compoenents can be installed/provisioned in given nodes based on its roles.
+contrail-installer-packages installation followed by setup.sh execution would have installed python-fabric plus contrail-fabric-utils and other dependent packages. Now a testbed.py needs to be configured so contrail components can be installed/provisioned in given nodes based on its roles.
 
 1. Create /opt/contrail/utils/fabfile/testbeds/testbed.py. Please refer to Contrail Wiki on testbed.py configuration
 
 2. Ensure below command is executed in all nodes. This is just to ensure if testbed.py is correctly populated.
 
-        fab all_command:"uname -r"
+        cd /opt/contrail/utils && fab all_command:"uname -r"
+
+Note:
+
+All fab tasks needs to be executed from /opt/contrail/utils directory. All fab tasks are executed from this first node of the cluster which in turn will provision contrail components in all nodes based on its roles.
+
 
 ###### Install contrail-installer-packages in all nodes
-As said in previous section, contrail-installer-packages provides packages needed to create local repos and contrail-fabric-utils. So contrail-installer-packages needs to installed in all nodes.
-Since contrail-fabric-utils is configured in the first node of the cluster, we can use fab task to install contrail-isntaller-packages in all nodes.
+As said in previous section, contrail-installer-packages provides packages needed to create local repos and contrail-fabric-utils.
+Since contrail-fabric-utils is configured in the first node of the cluster, fab tasks can be used to install contrail-isntaller-packages in all nodes.
 
 Ubuntu:
 
@@ -88,7 +93,12 @@ Execute below command to install contrail components based on its roles defined 
 
     fab install_contrail:/path/to/contrail-cloud.tgz
 
-Above fab task will mount the tgz into a local directory under /opt/contrail and configure it as a local repo to install packages.
+or for contrail-networking installation, use contrail-networking.tgz file
+
+    fab install_contrail:/path/to/contrail-networking.tgz
+
+
+Above fab task will mount its sub tgz files into a local directory under /opt/contrail and configure it as a local repo to install packages.
 
 Note:
 
