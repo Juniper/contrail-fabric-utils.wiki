@@ -1,6 +1,6 @@
 # Contrail Provisioning using TGZ files
 
-TGZ files contains list of packages required for contrail installation. They're available in two flavors, either complete or witout openstack solution.
+TGZ files contains list of packages required for contrail installation. They're available in two flavors, either complete or without openstack solution.
 
 ##### contrail-cloud TGZ: (Complete Contrail Solution)
 This TGZ includes TGZ files which in turn contains packages required for contrail cloud installation, basically a complete version of contrail installation
