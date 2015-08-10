@@ -1,11 +1,28 @@
 # Contrail Provisioning using TGZ files
 
-TGZ files contains list of packages required for contrail installation. They're available in two flavors, either complete or without openstack solution.
+Contrail components are provided as a debian or an rpm package. There are a bunch of packages required for contrail packages installation.
+Contrail packages and its dependent packages are bundled in tarballs for easy installation.
+These tar archieves are provided in two flavors, contrail-cloud and contrail-networking. They're basically tar archives containing tar archives of following package groups
 
-##### contrail-cloud TGZ: (Complete Contrail Solution)
+1. Contrail Core packages
+They are the packages containing core components of Contrail, natively developed and packaged by contrail.
+
+2. Contrail Thirdparty packages
+Installation of contrail packages requires a lot of thirdparty packages. Such packages are usually available in Upstream repos or in developer's sites.
+However there are some cases where a required version or a newer version or a required fix is not available upstream.
+Contrail builds such packages with necessary fixes from sources inhouse and are bundled in this tar archieve
+
+3. Dependent packages
+These are upstream packages either contrail is directly depends on or required by dependent packages of contrail packages. They're downloaded from Upstream repos or
+developer's site, tested by contrail team.
+
+4. Contrail Openstack packages
+Contrail modified openstack packages and openstack packages from Upstream are provided in this tarball.
+
+##### contrail-cloud: (Complete Contrail Solution)
 This TGZ includes TGZ files which in turn contains packages required for contrail cloud installation, basically a complete version of contrail installation
 
-##### contrail-networking TGZ: (Without Contrail-Openstack)
+##### contrail-networking: (Without Contrail-Openstack)
 This is similar to contrail-cloud TGZ except that it does not contain openstack related packages and contrail installation will presume openstack packages
 either pre-installed by users or retrieves openstack packages from repos configured by users.
 
@@ -120,13 +137,3 @@ Execute below fab task to setup the nodes based on its roles
 Note:
 
 This wiki just explains provisioning using TGZ. However we suggest to go through our TechWiki to acquire further knowledge on provisioning.
-
-
-
-
-
-
-
-
-
-
