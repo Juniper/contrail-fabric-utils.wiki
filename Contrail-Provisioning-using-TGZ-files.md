@@ -4,18 +4,22 @@ Contrail components are provided as a debian or an rpm package. There are a bunc
 These tar archives are provided in two flavors, contrail-cloud and contrail-networking. They're basically tar archives containing tar archives of following package groups
 
 1. Contrail Core packages
+
 They are the packages containing core components of Contrail, natively developed and packaged by contrail.
 
 2. Contrail Third-party packages
+
 Installation of contrail packages requires a lot of third-party packages. Such packages are usually available in Upstream repos or in developer's sites.
 However there are some cases where a required version or a newer version or a required fix is not available upstream.
 Contrail builds such packages with necessary fixes from sources in-house and are bundled in this tar archive
 
 3. Dependent packages
+
 These are upstream packages either contrail is directly depends on or required by dependent packages of contrail packages. They're downloaded from Upstream repos or
 developer's site, tested by contrail team.
 
 4. Contrail Openstack packages
+
 Contrail modified openstack packages and openstack packages from Upstream are provided in this tarball.
 
 ##### contrail-cloud: (Complete Contrail Solution)
