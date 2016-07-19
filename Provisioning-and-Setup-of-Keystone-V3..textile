@@ -108,10 +108,12 @@ curl http://localhost:5000/v3/domains/${ID_ADMIN_DOMAIN}/users/${ID_CLOUD_ADMIN}
 
 
 
-7. Replace policy.json under /etc/keystone/ with policy.v3cloudsample.json and replace admin_domain_id with $ID_ADMIN_DOMAIN in the file.
+7. Replace policy.json under /etc/keystone/ with policy.v3cloudsample.json and change the "cloud_admin" rule to 
+   "cloud_admin": "rule:admin_required",
+   in the file.
 
 
-8. configure "auth_url=http://<keystone_ip>:35357/v3" in /etc/contrail/contrail-keystone-auth.conf file on all the config nodes.
+8. configure "auth_url=http://[<keystone_ip>]:35357/v3" in /etc/contrail/contrail-keystone-auth.conf file on all the config nodes.
 
 
 9. configure "config.identityManager.apiVersion = ['v3'];" in /etc/contrail/config.global.js file on the WebUI node.
