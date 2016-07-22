@@ -55,3 +55,7 @@ Managing separate Cassandra database for config and analytics DB's
 6.2 Remove old analytics nodes from the config DB
 
         fab prov_analytics_node:<user@s1>,<user@s2>,<user@s3>,oper=del
+
+## Conclusion
+After executing the above steps, the config services will use the existing Cassandra provisioned in servers (s1, s2, s3)
+and analytics service will use the Cassandra provisioned in the new servers( s4, s5, s6)
