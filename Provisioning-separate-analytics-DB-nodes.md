@@ -29,7 +29,7 @@ Manage separate Cassandra database for config and analytics DB's in a existing c
         fab install_collector_node:<user@s4>,<user@s5>,<user@s6>
 
 ## 2. Backup analytics keyspace (OPTIONAL)
-This step is required Only in case of migrating analytics keyspace to new database nodes)
+This step is required Only in case of migrating analytics keyspace to new database nodes
 
 2.1 Populate testbed.py with following backup information
 
