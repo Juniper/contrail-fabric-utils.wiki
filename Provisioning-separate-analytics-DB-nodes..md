@@ -1,7 +1,7 @@
 # Introduction
 Managing separate Cassandra database for config and analytics DB's
 
-    Analytics DB Requirements/Recommendations
+# Analytics DB Requirements/Recommendations
     It is strongly recommended that cassandra commit logs and cassandra data be on different disks. Recommendation follows,
     Two separate local disks - one for commit logs and one for data; they can be set in testbed.py in the following parameters so the fab scripts will do the provisioning appropriately
         database_dir = '<cassandra-data-partition>/cassandra’
@@ -11,7 +11,7 @@ Managing separate Cassandra database for config and analytics DB's
             ssd_data_dir = '/var/lib/cassandra/commit_logs_data'
 
 
-    Assumptions:
+# Assumptions
     s1, s2, s3 -- Existing nodes playing config/analytics/database roles
     s4, s5, s6 -- New nodes indented to play analytics and database roles.
 
@@ -98,6 +98,6 @@ Managing separate Cassandra database for config and analytics DB's
 
         fab restart_webui
 
-## Conclusion
+# Conclusion
 After executing the above steps, the config services will use the existing Cassandra provisioned in servers (s1, s2, s3)
 and analytics service will use the Cassandra provisioned in the new servers( s4, s5, s6)
