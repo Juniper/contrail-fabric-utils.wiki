@@ -32,7 +32,7 @@ Managing separate Cassandra database for config and analytics DB's
 
 ## 3. Set haproxy collector backend server ip's to new nodes and restart haproxy service
 
-    fab fixup_restart_haproxy_in_collector
+        fab fixup_restart_haproxy_in_collector
 
 ## 4. Restart contrail services
 4.1 Restart contrail config services, including neutron service
@@ -54,4 +54,4 @@ Managing separate Cassandra database for config and analytics DB's
 
 6.2 Remove old analytics nodes from the config DB
 
-    fab prov_analytics_node:<user@s1>,<user@s2>,<user@s3>,oper=del
+        fab prov_analytics_node:<user@s1>,<user@s2>,<user@s3>,oper=del
