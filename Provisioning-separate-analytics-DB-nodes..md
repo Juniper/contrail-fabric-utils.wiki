@@ -25,7 +25,8 @@ Managing separate Cassandra database for config and analytics DB's
         fab install_database_node:<user@s4>,<user@s5>,<user@s6>
         fab install_collector_node:<user@s4>,<user@s5>,<user@s6>
 
-## 2. Backup analytics keyspace (OPTIONAL)
+## 2. Backup analytics keyspace (OPTIONAL steps 2 and 4)
+        - Required Only in case of migrating analytics keyspace to new database nodes)
 2.1 Populate testbed.py with following backup information
 
         backup_node="root@x.y.x.z"
@@ -39,62 +40,68 @@ Managing separate Cassandra database for config and analytics DB's
 
         fab restore_cassandra_db
 
-## 3. Edit testbed.py
+## 3. Provision Database for analytics DB
 
-## 4. Provision Database for analytics DB
-4.1 Provision database services in new servers
+3.1 Populate testbed.py with following information,
+
+        ssd_data_dir = '<commit-logs-partition>/commit_logs_data'
+        database_dir = '<cassandra-data-partition>/cassandra’
+        env.roledefs with new servers [<user@s4>,<user@s5>,<user@s6>] as 'database' roles.
+        env.roledefs with new servers [<user@s4>,<user@s5>,<user@s6>] as 'collector' roles.
+
+3.2 Provision database services in new servers
 
         fab setup_database_node:<user@s4>,<user@s5>,<user@s6>
 
-4.1 Add new database nodes in the config DB
+3.3 Add new database nodes in the config DB
 
         fab prov_database_node:<user@s4>,<user@s5>,<user@s6>
 
-## 5. Restore analytics keyspace to new database nodes(s4, s5, s6) (OPTIONAL)
-5.1 Rename the backed up data dir to new servers host names in the backup node
+## 4. Restore analytics keyspace to new database nodes (OPTIONAL steps 2 and 4))
+4.1 Rename the backed up data dir to new servers host names in the backup node
 
         BACKUP_NODE# cd /root
         BACKUP_NODE# mv OLD_DB1_HOSTNAME_DIR/ NEW_DB1_HOSTNAME_DIR/
         BACKUP_NODE# mv OLD_DB2_HOSTNAME_DIR/ NEW_DB2_HOSTNAME_DIR/
         BACKUP_NODE# mv OLD_DB3_HOSTNAME_DIR/ NEW_DB3_HOSTNAME_DIR/
 
-5.2 Restore the analytics keyspace from the backup node to new servers
+4.2 Restore the analytics keyspace from the backup node to new servers
 
         fab restore_cassandra_db
 
-## 6. Provision Analytics
+## 5. Provision Analytics
 
-6.1 Provision analytics services in new servers
+5.1 Provision analytics services in new servers
 
         fab setup_collector_node:<user@s4>,<user@s5>,<user@s6>
 
-6.2 Add new analytics nodes in the config DB
+5.2 Add new analytics nodes in the config DB
 
         fab prov_analytics_node:<user@s4>,<user@s5>,<user@s6>
 
-## 3. Set haproxy collector backend server ip's to new nodes and restart haproxy service
+## 6. Set haproxy collector backend server ip's to new nodes and restart haproxy service
 
         fab fixup_restart_haproxy_in_collector
 
-## 5. Stop analytics services in old analytics  nodes
+## 7. Stop analytics services in old analytics  nodes
 
         fab stop_collector_node:<user@s1>,<user@s2>,<user@s3>
 
-## 6. Remove old nodes information from the config DB
-6.1 Remove old database nodes from the config DB
+## 8. Remove old nodes information from the config DB
+8.1 Remove old database nodes from the config DB
 
         fab prov_database_node:<user@s1>,<user@s2>,<user@s3>,oper=del
 
-6.2 Remove old analytics nodes from the config DB
+8.2 Remove old analytics nodes from the config DB
 
         fab prov_analytics_node:<user@s1>,<user@s2>,<user@s3>,oper=del
 
-## 7. Restart contrail services
-7.1 Restart contrail config services, including neutron service
+## 9. Restart contrail services
+9.1 Restart contrail config services, including neutron service
 
         fab restart_cfgm
 
-7.2 Restart contrail webui services
+9.2 Restart contrail webui services
 
         fab restart_webui
 
