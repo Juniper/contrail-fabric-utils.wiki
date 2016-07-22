@@ -1,6 +1,9 @@
 # Introduction
 Managing separate Cassandra database for config and analytics DB's
 
+    Assumptions:
+    s1, s2, s3 -- Existing nodes playing config/analytics/database roles
+    s4, s5, s6 -- New nodes indented to play analytics and database roles.
 
 ## 1. Installation
 1.1 Install 3 new servers with base OS same s4, s5, s6
