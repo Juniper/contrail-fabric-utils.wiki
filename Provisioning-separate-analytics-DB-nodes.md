@@ -1,5 +1,7 @@
 # Introduction
-Managing separate Cassandra database for config and analytics DB's
+Manage separate Cassandra database for config and analytics DB's in a existing contrail cluster. This is achieved by 
+1. Bringing up new set of servers for analytics and database role for analytics keyspace.
+2. Using the existing database node for config keyspaces.
 
 # Analytics DB Recommendations
     It is strongly recommended that cassandra commit logs and cassandra data be on different disks. Recommendation follows,
