@@ -88,6 +88,7 @@ This step is required Only in case of migrating analytics keyspace to new databa
         fab prov_analytics_node:<user@s4>,<user@s5>,<user@s6>
 
 ## 6. Set haproxy collector backend server ip's to new nodes and restart haproxy service
+This step required only if multiple collector nodes are in the cluster.
 
         fab fixup_restart_haproxy_in_collector
 
