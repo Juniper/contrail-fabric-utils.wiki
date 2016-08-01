@@ -104,6 +104,15 @@ This step is required Only in case of migrating analytics keyspace to new databa
 
         fab prov_analytics_node:<user@s1>,<user@s2>,<user@s3>,oper=del
 
+8.3 Drop the 'ContrailAnalytics | ContrailAnalyticsCql' keyspace from the old database nodes
+
+    For releases >= 3.0, the analytics key-space name is ContrailAnalyticsCql, older releases use the name
+    ContrailAnalytics
+
+        fab -H <user@s1> -- "echo 'drop keyspace \"ContrailAnalyticsCql\";' > /tmp/cassandra_commands_file"
+        fab -H <user@s1> -- "cqlsh <s1_control_ip> 9160 -f /tmp/cassandra_commands_file"
+        fab -H <user@s1>,<user@s2>,<user@s3> -- "rm -rf /var/lib/cassandra/data/ContrailAnalyticsCql"
+
 ## 9. Restart contrail services
 9.1 Restart contrail config services, including neutron service
 
