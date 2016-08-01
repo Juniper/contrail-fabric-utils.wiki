@@ -93,7 +93,7 @@ This step is required Only in case of migrating analytics keyspace to new databa
 
 ## 7. Stop analytics services in old analytics  nodes
 
-        fab -H user@s1>,<user@s2>,<user@s3> -- "service supervisor-analytics stop"
+        fab -H <user@s1>,<user@s2>,<user@s3> -- "service supervisor-analytics stop"
 
 ## 8. Remove old nodes information from the config DB
 8.1 Remove old database nodes from the config DB
