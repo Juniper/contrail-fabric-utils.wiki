@@ -21,11 +21,13 @@ Manage separate Cassandra database for config and analytics DB's in a existing c
 ## 1. Installation
 1.1 Install 3 new servers with base OS s4, s5, s6
 
-1.2 Install database and analytics packages in new servers
+1.2 Populate testbed.py with new servers information s4, s5, s6
+
+1.3 Install database and analytics packages in new servers
 
         fab install_pkg_node:<contrail-install-packages>,<user@s4>,<user@s5>,<user@s6>
-        fab create_install_repo:<user@s4>,<user@s5>,<user@s6>
-        fab install_database_node:<user@s4>,<user@s5>,<user@s6>
+        fab create_install_repo_node:<user@s4>,<user@s5>,<user@s6>
+        fab install_database_node:True,<user@s4>,<user@s5>,<user@s6>
         fab install_collector_node:<user@s4>,<user@s5>,<user@s6>
 
 ## 2. Backup analytics keyspace (OPTIONAL)
@@ -35,8 +37,8 @@ This step is required Only in case of migrating analytics keyspace to new databa
 
         backup_node="root@x.y.x.z"
         cassandra_backup="custom"
-        backup_db_path = ["/root/ "]
-        skip_keyspace=["confid_db_uuid", "svc_monitor_keyspace", "to_bgp_keyspace", "DISCOVERY_SERVER",  "dm_keyspace", "useragent", "", system_auth", "system_distributed", "system_traces",  "system"]  # Skip all existing keyspaces except ContrailAnalytics
+        backup_db_path = ["/root/"]
+        skip_keyspace=["confid_db_uuid", "svc_monitor_keyspace", "to_bgp_keyspace", "DISCOVERY_SERVER",  "dm_keyspace", "useragent", system_auth", "system_distributed", "system_traces",  "system"]  # Skip all existing keyspaces except ContrailAnalytics
         Populate ‘backup’ role in env.roledefs with backup_node 
         set root password for the backup_node in env.password
 
