@@ -39,7 +39,7 @@ This step is required Only in case of migrating analytics keyspace to new databa
         backup_node="root@x.y.x.z"
         cassandra_backup="custom"
         backup_db_path = ["/root/"]
-        skip_keyspace=["confid_db_uuid", "svc_monitor_keyspace", "to_bgp_keyspace", "DISCOVERY_SERVER",  "dm_keyspace", "useragent", system_auth", "system_distributed", "system_traces",  "system"]  # Skip all existing keyspaces except ContrailAnalytics
+        skip_keyspace=["confid_db_uuid", "svc_monitor_keyspace", "to_bgp_keyspace", "DISCOVERY_SERVER",  "dm_keyspace", "useragent", "system_auth", "system_distributed", "system_traces",  "system"]  # Skip all existing keyspaces except ContrailAnalytics
         Populate ‘backup’ role in env.roledefs with backup_node 
         set root password for the backup_node in env.password
 
