@@ -21,7 +21,8 @@ Manage separate Cassandra database for config and analytics DB's in a existing c
 ## 1. Installation
 1.1 Install 3 new servers with base OS s4, s5, s6
 
-1.2 Populate testbed.py with new servers information s4, s5, s6
+1.2 Populate testbed.py with new servers information s4, s5, s6 in env.passwords only, Should not
+modify roledefs at this step.
 
 1.3 Install database and analytics packages in new servers
 
