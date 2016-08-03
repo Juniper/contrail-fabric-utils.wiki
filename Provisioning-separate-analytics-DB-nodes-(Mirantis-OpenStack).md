@@ -22,9 +22,17 @@ Manage separate Cassandra database for config and analytics DB's in a existing c
 1.1 Install 3 new servers with base OS s4, s5, s6
 
 1.2 Populate testbed.py with new servers information s4, s5, s6 in env.passwords only, Should not
-modify roledefs at this step.
+modify roledefs at this step
 
-1.3 Install database and analytics packages in new servers
+1.3 Copy this file from one of the Contrail nodes to the database nodes that were newly created
+
+        scp /etc/apt/preferences.d/contrail-pin-100 <user@s4/s5/s6>:/etc/apt/preferences.d/
+
+    On the new database nodes, run
+
+        apt-get update && apt-get install fabric
+
+1.4 Install database and analytics packages in new servers
 
         fab install_pkg_node:<contrail-install-packages>,<user@s4>,<user@s5>,<user@s6>
         fab create_install_repo_node:<user@s4>,<user@s5>,<user@s6>
