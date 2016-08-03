@@ -19,7 +19,9 @@ Manage separate Cassandra database for config and analytics DB's in a existing c
     s4, s5, s6 -- New nodes intended to play analytics and database roles.
 
 ## 1. Installation
-1.1 Install 3 new servers with base OS s4, s5, s6
+1.1 Install 3 new servers with base OS s4, s5, s6 & install fabric
+
+        apt-get update && apt-get install fabric
 
 1.2 Populate testbed.py with new servers information s4, s5, s6 in env.passwords only, Should not
 modify roledefs at this step
@@ -28,11 +30,11 @@ modify roledefs at this step
 
         scp /etc/apt/preferences.d/contrail-pin-100 <user@s4/s5/s6>:/etc/apt/preferences.d/
 
-    On the new database nodes, run
+1.4 Install fabric
 
-        apt-get update && apt-get install fabric
+        apt-get install fabric contrail-fabric-utils
 
-1.4 Install database and analytics packages in new servers
+1.5 Install database and analytics packages in new servers
 
         fab install_pkg_node:<contrail-install-packages>,<user@s4>,<user@s5>,<user@s6>
         fab create_install_repo_node:<user@s4>,<user@s5>,<user@s6>
