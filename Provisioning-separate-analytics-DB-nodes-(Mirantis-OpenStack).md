@@ -58,11 +58,11 @@ This step is required Only in case of migrating analytics keyspace to new databa
 
 3.2 Provision database services in new servers
 
-        python provision_database_node.py --api_server_ip <api-server-ip> --host_name <new_db_name> --host_ip <new_db_ip> --oper add --admin_user admin --admin_password admin --admin_tenant_name admin
+        fab setup_database_node:<user@s4>,<user@s5>,<user@s6>
 
 3.3 Add new database nodes in the config DB
 
-        fab prov_database_node:<user@s4>,<user@s5>,<user@s6>
+        python provision_database_node.py --api_server_ip <api-server-ip> --host_name <new_db_name> --host_ip <new_db_ip> --oper add --admin_user admin --admin_password admin --admin_tenant_name admin
 
 ## 4. Restore analytics keyspace (OPTIONAL)
 This step is required Only in case of migrating analytics keyspace to new database nodes)
@@ -86,7 +86,7 @@ This step is required Only in case of migrating analytics keyspace to new databa
 
 5.2 Add new analytics nodes in the config DB
 
-        fab prov_analytics_node:<user@s4>,<user@s5>,<user@s6>
+        python provision_analytics_node.py --api_server_ip <api-server-ip> --host_name <new_db_name> --host_ip <new_db_ip> --oper add --admin_user admin --admin_password admin --admin_tenant_name admin
 
 ## 6. Set haproxy collector backend server ip's to new nodes and restart haproxy service
 This step required only if multiple collector nodes are in the cluster.
@@ -100,11 +100,11 @@ This step required only if multiple collector nodes are in the cluster.
 ## 8. Remove old nodes information from the config DB
 8.1 Remove old database nodes from the config DB
 
-        fab prov_database_node:<user@s1>,<user@s2>,<user@s3>,oper=del
+        python provision_database_node.py --api_server_ip <api-server-ip> --host_name <old_db_name> --host_ip <old_db_ip> --oper del --admin_user admin --admin_password admin --admin_tenant_name admin
 
 8.2 Remove old analytics nodes from the config DB
 
-        fab prov_analytics_node:<user@s1>,<user@s2>,<user@s3>,oper=del
+        python provision_analytics_node.py --api_server_ip <api-server-ip> --host_name <old_db_name> --host_ip <old_db_ip> --oper del --admin_user admin --admin_password admin --admin_tenant_name admin
 
 8.3 Drop the 'ContrailAnalytics | ContrailAnalyticsCql' keyspace from the old database nodes
 
