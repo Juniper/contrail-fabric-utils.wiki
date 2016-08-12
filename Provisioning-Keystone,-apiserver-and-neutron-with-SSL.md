@@ -43,6 +43,7 @@ fab setup_all will,
    Workaround for Ubuntu cluster:
 
      > fab -R openstack -- "openstack-config --set /etc/nova/nova.conf neutron insecure True"
+
      > fab -R openstack -- "service nova-api restart"
 
    Workaround for Centos/Redhat cluster:
