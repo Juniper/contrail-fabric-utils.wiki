@@ -13,7 +13,13 @@ configuring keystone with native SSL and api-server/neutron through SSL terminat
         env.cfgm = {
             'auth_protocol'   : 'https'
         }
-When the above knobs are set in testbed.py , fab setup_all will
+
+# Provisioning
+
+With the above knobs are set in testbed.py.
+
+fab setup_all will, 
+
 1. Creates certificates for keystone in openstack node
 2. Copy over certificates to other openstack nodes in case of HA setup.
 3. Configures and brings up keystone service with SSL
