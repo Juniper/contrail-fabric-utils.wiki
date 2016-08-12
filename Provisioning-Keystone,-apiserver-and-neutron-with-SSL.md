@@ -29,11 +29,12 @@ fab setup_all will,
 7. Brings up other openstack and contrail services to make them interact with keystone/api-server/neutron over https protocol.
 
 # Known Issues:
-1. Neutron commands failing with 'Authentication Required" in keystone SSL enabled cluster
+1. Neutron commands failing with 'Authentication Required" in keystone SSL enabled cluster.
     https://bugs.launchpad.net/juniperopenstack/+bug/1612486
 
         Workaround:
-            FAB_NODE # fab copy_certs_for_neutron
+          Execute following command after setup_all
+            '''> fab copy_certs_for_neutron '''
 
 2. Nova not able to connect to neutron in ssl enabled cluster
     https://bugs.launchpad.net/juniperopenstack/+bug/1612490
@@ -41,10 +42,10 @@ fab setup_all will,
         Workaround:
             Ubuntu cluster:
             ---------------
-                FAB_NODE # fab -R openstack -- "openstack-config --set /etc/nova/nova.conf neutron insecure True"
-                FAB_NODE # fab -R openstack -- "service nova-api restart"
+                > fab -R openstack -- "openstack-config --set /etc/nova/nova.conf neutron insecure True"
+                > fab -R openstack -- "service nova-api restart"
 
             Centos/Redhat cluster:
             ----------------------
-                FAB_NODE # fab -R compute -- "openstack-config --set /etc/nova/nova.conf neutron insecure True"
-                FAB_NODE # fab -R compute -- "service nova-compute restart"
+                > fab -R compute -- "openstack-config --set /etc/nova/nova.conf neutron insecure True"
+                > fab -R compute -- "service nova-compute restart"
