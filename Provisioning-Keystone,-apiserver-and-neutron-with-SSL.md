@@ -28,3 +28,8 @@ fab setup_all will,
 6. Configures SSL termination for api-server/neutron using Haproxy
 7. Brings up other openstack and contrail services to make them interact with keystone/api-server/neutron over https protocol.
 
+# Known Issues:
+1. Neutron commands failing with 'Authentication Required" in keystone SSL enabled cluster
+    https://bugs.launchpad.net/juniperopenstack/+bug/1612486
+2. Nova not able to connect to neutron in ssl enabled cluster
+    https://bugs.launchpad.net/juniperopenstack/+bug/1612490
