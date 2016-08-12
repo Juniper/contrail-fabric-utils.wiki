@@ -7,6 +7,7 @@ configuring keystone with native SSL and api-server/neutron through SSL terminat
 
 2. env.cfgm section ins testbed.py is populated with auth_protocol as 'https' to enable api-server/neutron SSL
 
+   
     env.keystone = {
         'auth_protocol'   : 'https'
     }
