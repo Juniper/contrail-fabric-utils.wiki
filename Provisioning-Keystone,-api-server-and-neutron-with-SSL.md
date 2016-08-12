@@ -11,4 +11,6 @@ configuring keystone with native SSL and api-server/neutron through SSL terminat
         env.keystone = {
             'auth_protocol'   : 'https'
         }
-
+        env.cfgm = {
+            'auth_protocol'   : 'https'
+        }
