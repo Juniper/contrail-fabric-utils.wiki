@@ -62,11 +62,11 @@ fab setup_all will,
         
         followed by,
 
-        If config and openstack are same nodes:
+        Only if config and openstack are same nodes:
 
         fab -R openstack -- "usermod -a -G contrail heat"
 
-        If config and openstack are different nodes:
+        Onlyf config and openstack are different nodes:
 
         fab -R openstack -- "mkdir -p /etc/contrail/ssl/certs"
         fab -R openstack tasks.helpers.copy:/etc/contrail/vnc_api_lib.ini,/etc/contrail/
