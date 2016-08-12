@@ -13,3 +13,12 @@ configuring keystone with native SSL and api-server/neutron through SSL terminat
         env.cfgm = {
             'auth_protocol'   : 'https'
         }
+When the above knobs are set in testbed.py , fab setup_all will
+1. Creates certificates for keystone in openstack node
+2. Copy over certificates to other openstack nodes in case of HA setup.
+3. Configures and brings up keystone service with SSL
+4. Creates certificates for api-server/neutron in config|cfgm node
+5. Copy over certificates to other config|cfgm nodes in case of HA setup.
+6. Configures SSL termination for api-server/neutron using Haproxy
+7. Brings up other openstack and contrail services to make them interact with keystone/api-server/neutron over https protocol.
+
