@@ -40,12 +40,12 @@ fab setup_all will,
 2. Nova not able to connect to neutron in ssl enabled cluster
     https://bugs.launchpad.net/juniperopenstack/+bug/1612490
 
-Workaround for Ubuntu cluster:
+   Workaround for Ubuntu cluster:
 
      > fab -R openstack -- "openstack-config --set /etc/nova/nova.conf neutron insecure True"
      > fab -R openstack -- "service nova-api restart"
 
-Workaround for Centos/Redhat cluster:
+   Workaround for Centos/Redhat cluster:
 
       > fab -R compute -- "openstack-config --set /etc/nova/nova.conf neutron insecure True"
       > fab -R compute -- "service nova-compute restart"
