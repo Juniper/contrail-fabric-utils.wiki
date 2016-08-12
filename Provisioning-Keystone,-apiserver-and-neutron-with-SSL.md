@@ -32,16 +32,16 @@ fab setup_all will,
 1. Neutron commands failing with 'Authentication Required" in keystone SSL enabled cluster.
     https://bugs.launchpad.net/juniperopenstack/+bug/1612486
 
-        Workaround:
-          Execute following command after setup_all
-            '''> fab copy_certs_for_neutron '''
+   Workaround:
+   Execute following command after setup_all
+            > fab copy_certs_for_neutron 
 
 2. Nova not able to connect to neutron in ssl enabled cluster
     https://bugs.launchpad.net/juniperopenstack/+bug/1612490
 
-        Workaround:
-            Ubuntu cluster:
-            ---------------
+    Workaround:
+       Ubuntu cluster:
+       ---------------
                 > fab -R openstack -- "openstack-config --set /etc/nova/nova.conf neutron insecure True"
                 > fab -R openstack -- "service nova-api restart"
 
