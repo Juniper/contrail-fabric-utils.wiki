@@ -62,18 +62,18 @@ fab setup_all will,
         
         followed by,
 
-        Only if config and openstack are same nodes:
+        Execute following only if config and openstack are same nodes:
 
         fab -R openstack -- "usermod -a -G contrail heat"
 
-        Only if config and openstack are different nodes:
+        Execute following only if config and openstack are different nodes:
 
         fab -R openstack -- "mkdir -p /etc/contrail/ssl/certs"
         fab -R openstack tasks.helpers.copy:/etc/contrail/vnc_api_lib.ini,/etc/contrail/
         fab -R openstack tasks.helpers.copy:/etc/contrail/ssl/certs,/etc/contrail/ssl
         fab -R openstack -- "chown -R heat:heat /etc/contrail"
 
-        Then restart services,
+        Execute following to restart services,
         fab -R openstack -- "service heat-api restart"
         fab -R openstack -- "service heat-engine restart"
         fab -R openstack -- "service heat-api-cfn restart"
