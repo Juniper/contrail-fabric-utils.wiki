@@ -33,7 +33,7 @@ fab setup_all will,
     https://bugs.launchpad.net/juniperopenstack/+bug/1612486
 
         Workaround:
-            fab copy_certs_for_neutron
+            FAB_NODE # fab copy_certs_for_neutron
 
 2. Nova not able to connect to neutron in ssl enabled cluster
     https://bugs.launchpad.net/juniperopenstack/+bug/1612490
