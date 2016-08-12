@@ -35,28 +35,27 @@ fab setup_all will,
    Workaround:
    Execute following command after setup_all
 
-     > fab copy_certs_for_neutron 
+        fab copy_certs_for_neutron 
 
 2. Nova not able to connect to neutron in ssl enabled cluster
     https://bugs.launchpad.net/juniperopenstack/+bug/1612490
 
    Workaround for Ubuntu cluster:
 
-    fab -R openstack -- "openstack-config --set /etc/nova/nova.conf neutron insecure True"
-
-    fab -R openstack -- "service nova-api restart"
+        fab -R openstack -- "openstack-config --set /etc/nova/nova.conf neutron insecure True"
+        fab -R openstack -- "service nova-api restart"
 
    Workaround for Centos/Redhat cluster:
 
-    fab -R compute -- "openstack-config --set /etc/nova/nova.conf neutron insecure True"
-    fab -R compute -- "service nova-compute restart"
+        fab -R compute -- "openstack-config --set /etc/nova/nova.conf neutron insecure True"
+        fab -R compute -- "service nova-compute restart"
 
 3. Heat fails with SSL enabled contrail cluster
     https://bugs.launchpad.net/juniperopenstack/+bug/1612826
 
    Workaround:
 
-    fab -R openstack -- "openstack-config --set keystone_authtoken insecure True"
-    fab -R openstack -- "openstack-config --set clients_keystone insecure True"
-    fab -R openstack -- "openstack-config --set clients_neutron insecure True"
-    fab -R openstack -- "openstack-config --set clients_contrail use_ssl True"
+        fab -R openstack -- "openstack-config --set keystone_authtoken insecure True"
+        fab -R openstack -- "openstack-config --set clients_keystone insecure True"
+        fab -R openstack -- "openstack-config --set clients_neutron insecure True"
+        fab -R openstack -- "openstack-config --set clients_contrail use_ssl True"
