@@ -50,3 +50,13 @@ fab setup_all will,
 
     > fab -R compute -- "openstack-config --set /etc/nova/nova.conf neutron insecure True"
     > fab -R compute -- "service nova-compute restart"
+
+3. Heat fails with SSL enabled contrail cluster
+    https://bugs.launchpad.net/juniperopenstack/+bug/1612826
+
+   Workaround:
+
+    > fab -R openstack -- "openstack-config --set keystone_authtoken insecure True"
+    > fab -R openstack -- "openstack-config --set clients_keystone insecure True"
+    > fab -R openstack -- "openstack-config --set clients_neutron insecure True"
+    > fab -R openstack -- "openstack-config --set clients_contrail use_ssl True"
