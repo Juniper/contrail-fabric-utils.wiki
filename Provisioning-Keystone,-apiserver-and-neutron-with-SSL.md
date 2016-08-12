@@ -59,3 +59,16 @@ fab setup_all will,
         fab -R openstack -- "openstack-config --set clients_keystone insecure True"
         fab -R openstack -- "openstack-config --set clients_neutron insecure True"
         fab -R openstack -- "openstack-config --set clients_contrail use_ssl True"
+        
+        followed by,
+
+        If config and openstack are same nodes:
+
+        fab -R openstack -- "usermod -a -G contrail heat"
+
+        If config and openstack are different nodes:
+
+        fab -R openstack -- "mkdir -p /etc/contrail/ssl/certs"
+        fab -R openstack tasks.helpers.copy:/etc/contrail/vnc_api_lib.ini,/etc/contrail/
+        fab -R openstack tasks.helpers.copy:/etc/contrail/ssl/certs,/etc/contrail/ssl
+        fab -R openstack -- "chown -R heat:heat /etc/contrail"
