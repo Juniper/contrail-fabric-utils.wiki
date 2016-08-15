@@ -29,6 +29,13 @@ fab setup_all will,
 7. Brings up other openstack and contrail services to make them interact with keystone/api-server/neutron over https protocol.
 
 # Known Issues:
+1. Nova boot fails due to permission issue
+    https://bugs.launchpad.net/juniperopenstack/+bug/1613178
+
+   Workaround:
+
+        fab -R cfgm -- "usermod -a -G contrail neutron"
+        fab -R cfgm -- "service neutron-server restart"
 
 2. Heat fails with SSL enabled contrail cluster
     https://bugs.launchpad.net/juniperopenstack/+bug/1612826
