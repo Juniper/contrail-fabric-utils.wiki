@@ -42,10 +42,10 @@ fab setup_all will,
 
    Workaround:
 
-        fab -R openstack -- "openstack-config --set keystone_authtoken insecure True"
-        fab -R openstack -- "openstack-config --set clients_keystone insecure True"
-        fab -R openstack -- "openstack-config --set clients_neutron insecure True"
-        fab -R openstack -- "openstack-config --set clients_contrail use_ssl True"
+        fab -R openstack -- "openstack-config --set /etc/heat/heat.conf keystone_authtoken insecure True"
+        fab -R openstack -- "openstack-config --set /etc/heat/heat.conf clients_keystone insecure True"
+        fab -R openstack -- "openstack-config --set /etc/heat/heat.conf clients_neutron insecure True"
+        fab -R openstack -- "openstack-config --set /etc/heat/heat.conf clients_contrail use_ssl True"
         
         followed by,
 
