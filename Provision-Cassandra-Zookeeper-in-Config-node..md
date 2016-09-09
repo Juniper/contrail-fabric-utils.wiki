@@ -102,6 +102,8 @@ Managing separate Cassandra database for config and analytics DB's in a existing
 
 # Conclusion
 After executing the above steps, 
+
 1. Config services will use the new Cassandra provisioned in servers (s1, s2, s3)
 and analytics service will use the existing Cassandra in the new servers( s4, s5, s6).
+
 2. Config/collector/kafka services will use the new zookeeper provisioned in servers (s1, s2, s3)
