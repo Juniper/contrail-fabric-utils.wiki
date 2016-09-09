@@ -87,11 +87,15 @@ Managing separate Cassandra database for config and analytics DB's in a existing
         fab -H <user@s4>,<user@s5>,<user@s6> -- "service zookeeper stop"
         fab -H <user@s4>,<user@s5>,<user@s6> -- 'echo "manual" > /etc/init/zookeeper.override'
 
-## 9. Restart contrail services, including neutron service
+## 9. Restart kafka services
+
+        fab -R database -- "service kafka restart"
+
+## 10. Restart contrail services, including neutron service
 
         fab restart_cfgm
 
-## 10. Restart contrail analytics services
+## 11. Restart contrail analytics services
 
         fab restart_collector
 
