@@ -126,5 +126,9 @@ This step required only if multiple collector nodes are in the cluster.
         fab restart_webui
 
 # Conclusion
-After executing the above steps, the config services will use the existing Cassandra provisioned in servers (s1, s2, s3)
+After executing the above steps, 
+
+1. Config services will use the existing Cassandra provisioned in servers (s1, s2, s3)
 and analytics service will use the Cassandra provisioned in the new servers( s4, s5, s6)
+
+2. Config/Collector/Kafka services will use the zookeeper in servers (s1, s2, s3)
