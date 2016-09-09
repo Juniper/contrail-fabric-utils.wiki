@@ -1,5 +1,5 @@
 # Introduction
-Steps to provision cassandra/zookeeper in config node of aa existing cluster with config and database roles in different set of nodes.
+Steps to provision cassandra/zookeeper in config node of an existing cluster with config and database roles in different set of nodes.
 Manage separate Cassandra database for config and analytics DB's in a existing contrail cluster and migrate config key-spaces and zookeeper data to config node. This is achieved by,
  
 1. Provisioning Cassandra/zookeeper in config node for config key-spaces.
