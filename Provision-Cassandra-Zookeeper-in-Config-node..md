@@ -27,9 +27,12 @@ Managing separate Cassandra database for config and analytics DB's in a existing
         Populate ‘backup’ role in env.roledefs with backup_node 
         set root password for the backup_node in env.password
 
-2.2 Backup the analytics key-space from the old database nodes to new servers
+2.2 Backup the config key-spaces
 
         fab backup_cassandra_db
+
+2.3 Backup the zookeeper
+
         fab backup_zookeeper_data
 
 ## 3. Provision Database for analytics DB
@@ -39,13 +42,13 @@ Managing separate Cassandra database for config and analytics DB's in a existing
         ssd_data_dir = '<commit-logs-partition>/commit_logs_data'
         database_dir = '<cassandra-data-partition>/cassandra’
 
-3.2 Provision database services in new servers
+3.2 Provision database services in config servers
 
         fab setup_database_node:<user@s1>,<user@s2>,<user@s3>
 
 ## 4. Restore config key-spaces
 
-4.1 Rename the backed up data dir to new servers host names in the backup node
+4.1 Rename the backed up data dir to config servers host names in the backup node
 
         BACKUP_NODE# cd /root
         BACKUP_NODE# mv s4_HOSTNAME_DIR/ s1_HOSTNAME_DIR/
@@ -60,35 +63,35 @@ Managing separate Cassandra database for config and analytics DB's in a existing
 
         fab restore_zookeeper_data
 
-## 5. Direct analytics services to point to zookeeper services in config nodes
+## 5. Direct analytics services to point to zookeeper services in config servers
 
         fab -R collector -- "openstack-config --set /etc/contrail/contrail-alarm-gen.conf DEFAULTS zk_list <s1>:2181 <s2>:2181 <s3>:2181"
-        fab -R collector -- "openstack-config --set /etc/contrail/contrail-collector.conf DEFAULT zookeeper_server_list <s1>:2181 <s2>:2181 <s3>:2181"
-        fab -R collector -- "openstack-config --set /etc/contrail/contrail-snmp-collector.conf DEFAULTS zookeeper <s1>:2181 <s2>:2181 <s3>:2181"
-        fab -R collector -- "openstack-config --set /etc/contrail/contrail-topology.conf DEFAULTS zookeeper <s1>:2181 <s2>:2181 <s3>:2181"
-/usr/share/kafka/config/server.properties
+        fab -R collector -- "openstack-config --set /etc/contrail/contrail-collector.conf DEFAULT zookeeper_server_list <s1>:2181,<s2>:2181,<s3>:2181"
+        fab -R collector -- "openstack-config --set /etc/contrail/contrail-snmp-collector.conf DEFAULTS zookeeper <s1>:2181,<s2>:2181,<s3>:2181"
+        fab -R collector -- "openstack-config --set /etc/contrail/contrail-topology.conf DEFAULTS zookeeper <s1>:2181,<s2>:2181,<s3>:2181"
 
-## 6. Direct config services to point to zookeeper services in config nodes
+## 6. Direct kafka service to point to zookeeper services in config servers
 
-        fab -R cfgm -- "openstack-config --set /etc/contrail/contrail-api.conf DEFAULTS zk_server_ip <s1>:2181 <s2>:2181 <s3>:2181"
+        fab -R database -- "sed -i 's/zookeeper.connect=.*/zookeeper.connect=<s1>:2181,<s2>:2181,<s3>:2181/g'  /usr/share/kafka/config/server.properties"
 
-        fab -R cfgm -- "openstack-config --set /etc/contrail/contrail-device-manager.conf DEFAULTS zk_server_ip <s1>:2181 <s2>:2181 <s3>:2181"
-        fab -R cfgm -- "openstack-config --set /etc/contrail/contrail-schema.conf DEFAULTS zk_server_ip <s1>:2181 <s2>:2181 <s3>:2181"
-        fab -R cfgm -- "openstack-config --set /etc/contrail/contrail-svc-monitor.conf DEFAULTS zk_server_ip <s1>:2181 <s2>:2181 <s3>:2181"
+## 7. Direct config services to point to zookeeper services in config servers
 
-## 7. Stop/disable zookeeper services in database nodes
+        fab -R cfgm -- "openstack-config --set /etc/contrail/contrail-api.conf DEFAULTS zk_server_ip <s1>:2181,<s2>:2181,<s3>:2181"
+
+        fab -R cfgm -- "openstack-config --set /etc/contrail/contrail-device-manager.conf DEFAULTS zk_server_ip <s1>:2181,<s2>:2181,<s3>:2181"
+        fab -R cfgm -- "openstack-config --set /etc/contrail/contrail-schema.conf DEFAULTS zk_server_ip <s1>:2181,<s2>:2181,<s3>:2181"
+        fab -R cfgm -- "openstack-config --set /etc/contrail/contrail-svc-monitor.conf DEFAULTS zk_server_ip <s1>:2181,<s2>:2181,<s3>:2181"
+
+## 8. Stop/disable zookeeper services in database servers
 
         fab -H <user@s4>,<user@s5>,<user@s6> -- "service zookeeper stop"
         fab -H <user@s4>,<user@s5>,<user@s6> -- 'echo "manual" > /etc/init/zookeeper.override'
 
-
-## 8. Restart contrail services
-8.1 Restart contrail config services, including neutron service
+## 9. Restart contrail services, including neutron service
 
         fab restart_cfgm
 
-## 9. Restart contrail analytics services
-9.1 Restart contrail anlytics services
+## 10. Restart contrail analytics services
 
         fab restart_collector
 
