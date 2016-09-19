@@ -90,15 +90,15 @@ Below are the provisioning steps based on current fab scripts (available in 3.0.
 
     4.Change the testbed.py back to as shown in #1 
     fab setup_database
-    fab -R database -- "sed -i 's/zookeeper.connect=.*/zookeeper.connect=<s1>:2181,<s2>:2181,<s3>:2181/g'  /usr/share/kafka/config/server.properties"
+    fab -R database -- "sed -i 's/zookeeper.connect=.*/zookeeper.connect=<host1>:2181,<host2>:2181,<host3>:2181/g'  /usr/share/kafka/config/server.properties"
     fab -R database -- "service zookeeper stop"
     fab -R database -- 'echo "manual" > /etc/init/zookeeper.override'
     fab verify_database
     fab setup_collector
-    fab -R collector -- "openstack-config --set /etc/contrail/contrail-alarm-gen.conf DEFAULTS zk_list <s1>:2181 <s2>:2181 <s3>:2181"
-    fab -R collector -- "openstack-config --set /etc/contrail/contrail-collector.conf DEFAULT zookeeper_server_list <s1>:2181,<s2>:2181,<s3>:2181"
-    fab -R collector -- "openstack-config --set /etc/contrail/contrail-snmp-collector.conf DEFAULTS zookeeper <s1>:2181,<s2>:2181,<s3>:2181"
-    fab -R collector -- "openstack-config --set /etc/contrail/contrail-topology.conf DEFAULTS zookeeper <s1>:2181,<s2>:2181,<s3>:2181"
+    fab -R collector -- "openstack-config --set /etc/contrail/contrail-alarm-gen.conf DEFAULTS zk_list <host1>:2181 <host2>:2181 <host3>:2181"
+    fab -R collector -- "openstack-config --set /etc/contrail/contrail-collector.conf DEFAULT zookeeper_server_list <host1>:2181,<host2>:2181,<host3>:2181"
+    fab -R collector -- "openstack-config --set /etc/contrail/contrail-snmp-collector.conf DEFAULTS zookeeper <host1>:2181,<host2>:2181,<host3>:2181"
+    fab -R collector -- "openstack-config --set /etc/contrail/contrail-topology.conf DEFAULTS zookeeper <host1>:2181,<host2>:2181,<host3>:2181"
     fab restart_collector
     fab setup_webui
     fab verify_webui 
