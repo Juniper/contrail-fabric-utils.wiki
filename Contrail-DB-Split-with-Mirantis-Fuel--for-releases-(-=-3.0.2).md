@@ -26,7 +26,7 @@ For splitting up Cassandra for Config and Analytics, we are suggesting to have f
 
 Below are the provisioning steps based on current fab scripts (available in 3.0.2-51) to setup the above-described deployment: 
 
-    1. Populate the testbed.py such that same host(s) have analytics and database role
+### 1. Populate the testbed.py such that same host(s) have analytics and database role
 
     #Role definition of the hosts.
     env.roledefs = {
@@ -49,9 +49,12 @@ Below are the provisioning steps based on current fab scripts (available in 3.0.
         #   'backup':[backup_node],  # only if the backup_node is defined
     }
 
-    2. fab install_contrail 
+### 2. Install contrail packages in all the nodes
 
-    3. Edit the testbed.py such that host having config role(s) also have database roles 
+    fab install_pkg_all:<path/to/contrail-install-packages>
+    fab install_contrail 
+
+### 3. Edit the testbed.py such that host having config role(s) also have database roles 
 
     #Role definition of the hosts.
         env.roledefs = {
@@ -74,6 +77,7 @@ Below are the provisioning steps based on current fab scripts (available in 3.0.
         #   'backup':[backup_node],  # only if the backup_node is defined
     }
 
+### 4. Install database package in config node and Provision the cluster with config node as DB node.   
 
     fab install_database  
     fab setup_database  
@@ -88,7 +92,8 @@ Below are the provisioning steps based on current fab scripts (available in 3.0.
     fab setup_control
     fab verify_control 
 
-    4.Change the testbed.py back to as shown in #1 
+### 5.Change the testbed.py back to as shown in #1 
+
     fab setup_database
     fab -R database -- "sed -i 's/zookeeper.connect=.*/zookeeper.connect=<host1>:2181,<host2>:2181,<host3>:2181/g'  /usr/share/kafka/config/server.properties"
     fab -R database -- "service zookeeper stop"
