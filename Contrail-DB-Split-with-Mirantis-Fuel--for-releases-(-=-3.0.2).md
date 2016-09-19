@@ -92,12 +92,13 @@ Below are the provisioning steps based on current fab scripts (available in 3.0.
     fab setup_control
     fab verify_control 
 
-### 5.Change the testbed.py back to as shown in #1 
+### 5. Change the testbed.py back to as shown in #1 
 
     fab setup_database
     fab -R database -- "sed -i 's/zookeeper.connect=.*/zookeeper.connect=<host1>:2181,<host2>:2181,<host3>:2181/g'  /usr/share/kafka/config/server.properties"
     fab -R database -- "service zookeeper stop"
     fab -R database -- 'echo "manual" > /etc/init/zookeeper.override'
+    fab restart_database
     fab verify_database
     fab setup_collector
     fab -R collector -- "openstack-config --set /etc/contrail/contrail-alarm-gen.conf DEFAULTS zk_list <host1>:2181 <host2>:2181 <host3>:2181"
