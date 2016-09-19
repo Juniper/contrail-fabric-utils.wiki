@@ -1,5 +1,7 @@
 # Introduction
-The recommended best practice for production deployment of Contrail is to separate database for Contrail Config and Contrail Analytics. The Contrail Analytics along with Analytics DB would be installed on a separate node (physical host or VM) while Contrail Config along with Config DB would be a separate node. Below are the recommended roles: 
+The recommended best practice for production deployment of Contrail is to separate database for Contrail Config and Contrail Analytics. 
+The Contrail Analytics along with Analytics DB would be installed on a separate node (physical host or VM) while Contrail Config along with Config DB would be a separate node. 
+Below are the recommended roles: 
 
     Contrail Controller: Contrail Config, Config DB (Config Cassandra and zookeeper), Control, WebUI
     Contrail Analytics: Contrail Analytics, Analytics DB (Analytics Cassandra and kafka) 
