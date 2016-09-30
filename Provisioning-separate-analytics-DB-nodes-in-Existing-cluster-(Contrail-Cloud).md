@@ -1,6 +1,6 @@
 # Introduction
-Steps to provision separate database node in a existing cluster with config and database roles in same set of nodes.
-Managing separate Cassandra database for config and analytics DB's in a existing contrail cluster and migrate analytics key-space to new database node(if required). This is achieved by,
+Steps to provision separate database node in a existing cluster with config and config DB roles in same set of nodes;
+managing separate Cassandra database for config and analytics DB's in a existing contrail cluster and migrate analytics key-space to new database node(if required). This is achieved by,
  
 1. Bringing up new set of servers for analytics and database role for analytics keyspace.
 2. Using the existing database node for config keyspaces.
