@@ -3,20 +3,21 @@ The recommended best practice for production deployment of Contrail is to separa
 
 Below are the recommended roles: 
 * Contrail Controller: Contrail Config (Config Cassandra and zookeeper), Control, WebUI
-* Contrail Analytics: Contrail Analytics, Analytics DB (Analytics Cassandra and kafka) 
+* Contrail Analytics: Contrail Analytics
+* Analytics DB (Analytics Cassandra and kafka) 
 
 
 ## Example testbed.py for such a deployment
 ``````````````
 env.roledefs = {
-    'all': [host1, host2, host3, host4, host5, host6, host7, host8, host9],
+    'all': [host1, host2, host3, host4, host5, host6, host7, host8, host9, host11, host12, host13],
     'cfgm': [host1, host2, host3],
     'openstack': [host1, host2, host3],
     'control': [host1, host2, host3],
-    'compute': [host8, host9],
+    'compute': [host11, host12, host13],
     'collector': [host4, host5, host6],
     'webui': [host1, host2, host3],
-    'database': [host4, host5, host6],
+    'database': [host7, host8, host9],
     'build': [host_build],
     #'storage-master': [host1],
     #'storage-compute': [host4, host5, host6, host7, host8, host9, host10],
