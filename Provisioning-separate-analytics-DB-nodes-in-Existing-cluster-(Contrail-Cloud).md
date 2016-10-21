@@ -17,20 +17,21 @@ managing separate Cassandra database for config and analytics DB's in a existing
 
 # Assumptions
     s1, s2, s3 -- Existing nodes playing config/analytics/database roles
-    s4, s5, s6 -- New nodes intended to play analytics and database roles.
+    s4, s5, s6 -- New nodes intended to play analytics role.
+    s7, s8, s9 -- New nodes intended to play Analytics DB role
 
 ## 1. Installation
-1.1 Install 3 new servers with base OS s4, s5, s6
+1.1 Install 6 new servers with base OS s4, s5, s6, s7, s8, s9
 
-1.2 Populate testbed.py with new servers information s4, s5, s6 in env.passwords only, Should not
+1.2 Populate testbed.py with new servers information s4, s5, s6, s7, s8, s9 in env.passwords only, Should not
 modify roledefs at this step.
 
 1.3 Install database and analytics packages in new servers
 
         fab install_pkg_node:<contrail-install-packages>,<user@s4>,<user@s5>,<user@s6>
-        fab create_install_repo_node:<user@s4>,<user@s5>,<user@s6>
-        fab install_database_node:True,<user@s4>,<user@s5>,<user@s6>
+        fab create_install_repo_node:<user@s4>,<user@s5>,<user@s6>,<user@s7>,<user@s8>,<user@s9>
         fab install_collector_node:<user@s4>,<user@s5>,<user@s6>
+        fab install_database_node:True,<user@s7>,<user@s8>,<user@s9>
 
 ## 2. Backup analytics keyspace (OPTIONAL)
 This step is required Only in case of migrating analytics keyspace to new database nodes
@@ -54,16 +55,16 @@ This step is required Only in case of migrating analytics keyspace to new databa
 
         ssd_data_dir = '<commit-logs-partition>/commit_logs_data'
         database_dir = '<cassandra-data-partition>/cassandra’
-        env.roledefs with new servers [<user@s4>,<user@s5>,<user@s6>] as 'database' roles.
         env.roledefs with new servers [<user@s4>,<user@s5>,<user@s6>] as 'collector' roles.
+        env.roledefs with new servers [<user@s7>,<user@s8>,<user@s9>] as 'database' roles.
 
 3.2 Provision database services in new servers
 
-        fab setup_database_node:<user@s4>,<user@s5>,<user@s6>
+        fab setup_database_node:<user@s7>,<user@s8>,<user@s9>
 
 3.3 Add new database nodes in the config DB
 
-        fab prov_database_node:<user@s4>,<user@s5>,<user@s6>
+        fab prov_database_node:<user@s7>,<user@s8>,<user@s9>
 
 ## 4. Restore analytics keyspace (OPTIONAL)
 This step is required Only in case of migrating analytics keyspace to new database nodes)
@@ -129,6 +130,6 @@ This step required only if multiple collector nodes are in the cluster.
 After executing the above steps, 
 
 1. Config services will use the existing Cassandra provisioned in servers (s1, s2, s3)
-and analytics service will use the Cassandra provisioned in the new servers( s4, s5, s6)
+and analytics service will use the Cassandra provisioned in the new servers( s7, s8, s9)
 
 2. Config/Collector/Kafka services will use the zookeeper in servers (s1, s2, s3)
