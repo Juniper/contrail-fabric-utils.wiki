@@ -3,7 +3,7 @@ This procedure can be used to backup contrail database (except the ContrailAnaly
 
 # Recommendations and Assumptions
 It is strongly recommended that cassandra commit logs and cassandra data to be on different disks. Recommendation is the following,
-   - 2 separate local disks - one for commit logs and one for data
+   - Two separate local disks - one for commit logs and one for data
    - those can be set in testbed.py as the following parameters so the fab scripts will do the provisioning appropriately
 
             database_dir = '<cassandra-data-partition>/cassandra’
@@ -20,7 +20,7 @@ It is strongly recommended that cassandra commit logs and cassandra data to be o
         DATABASE1, DATABASE2, DATABASE3 : Contrail database node 1,2,3.
         DATABASE4, DATABASE5, DATABASE6 : New Config Database node 4,5,6. 
 
-## 1 Drop the 'ContrailAnalytics | ContrailAnalyticsCql' keyspace from the Database nodes (OPTIONAL)
+## 1.  Drop the 'ContrailAnalytics | ContrailAnalyticsCql' keyspace from the Database nodes (OPTIONAL)
 
     For releases >= 3.0, the analytics key-space name is ContrailAnalyticsCql, older releases use the name
     ContrailAnalytics
