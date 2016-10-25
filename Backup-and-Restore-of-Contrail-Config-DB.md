@@ -1,7 +1,7 @@
 # Introduction
 This procedure can be used to backup contrail database (except the ContrailAnalytics keyspace) and restore to same version of Contrail.The below procedure can be used to backup/restore contrail database except the Contrail Analytics keyspace.
 
-# Assumptions
+# Recommendations and Assumptions
 It is strongly recommended that cassandra commit logs and cassandra data to be on different disks. Recommendation is the following,
    - 2 separate local disks - one for commit logs and one for data
    - those can be set in testbed.py as the following parameters so the fab scripts will do the provisioning appropriately
