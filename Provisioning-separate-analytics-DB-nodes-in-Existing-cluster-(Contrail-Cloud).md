@@ -95,9 +95,10 @@ This step required only if multiple collector nodes are in the cluster.
 
         fab fixup_restart_haproxy_in_collector
 
-## 7. Stop analytics services in old analytics  nodes
+## 7. Stop/disable analytics services in old analytics  nodes
 
         fab -H <user@s1>,<user@s2>,<user@s3> -- "service supervisor-analytics stop"
+        fab -H <user@s1>,<user@s2>,<user@s3>- 'echo "manual" >> /etc/init/supervisor-analytics.override'
 
 ## 8. Remove old nodes information from the config DB
 8.1 Remove old database nodes from the config DB
@@ -114,7 +115,7 @@ This step required only if multiple collector nodes are in the cluster.
     ContrailAnalytics
 
         fab -H <user@s1> -- "echo 'drop keyspace \"ContrailAnalyticsCql\";' > /tmp/cassandra_commands_file"
-        fab -H <user@s1> -- "cqlsh <s1_control_ip> 9160 -f /tmp/cassandra_commands_file"
+        fab -H <user@s1> -- "cqlsh <s1_control_ip> -f /tmp/cassandra_commands_file"
         fab -H <user@s1>,<user@s2>,<user@s3> -- "rm -rf /var/lib/cassandra/data/ContrailAnalyticsCql"
 
 ## 9. Restart contrail services
