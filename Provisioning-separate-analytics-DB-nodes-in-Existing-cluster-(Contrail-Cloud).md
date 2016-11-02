@@ -115,7 +115,7 @@ This step required only if multiple collector nodes are in the cluster.
     ContrailAnalytics
 
         fab -H <user@s1> -- "echo 'drop keyspace \"ContrailAnalyticsCql\";' > /tmp/cassandra_commands_file"
-        fab -H <user@s1> -- "cqlsh <s1_control_ip> -f /tmp/cassandra_commands_file"
+        fab --warn-only -H <user@s1> -- "cqlsh <s1_control_ip> -f /tmp/cassandra_commands_file"
         fab -H <user@s1>,<user@s2>,<user@s3> -- "rm -rf /var/lib/cassandra/data/ContrailAnalyticsCql"
 
 ## 9. Restart contrail services
