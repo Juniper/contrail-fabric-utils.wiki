@@ -6,6 +6,7 @@ Below are the recommended roles:
 * Contrail Analytics: Contrail Analytics
 * Analytics DB (Analytics Cassandra and kafka) 
 
+NOTE: These steps are applicable for Contrail 3.0.3 and later releases. 
 
 ## Example testbed.py for such a deployment
 ``````````````
