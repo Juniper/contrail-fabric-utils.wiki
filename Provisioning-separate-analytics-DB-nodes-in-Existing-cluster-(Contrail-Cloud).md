@@ -98,12 +98,12 @@ This step required only if multiple collector nodes are in the cluster.
 ## 7. Stop/disable analytics services in old analytics  nodes
 
         fab -H <user@s1>,<user@s2>,<user@s3> -- "service supervisor-analytics stop"
-        fab -H <user@s1>,<user@s2>,<user@s3>- 'echo "manual" >> /etc/init/supervisor-analytics.override'
+        fab -H <user@s1>,<user@s2>,<user@s3> -- 'echo "manual" >> /etc/init/supervisor-analytics.override'
 
 ## 8. Stop/disable supervisor-database services in old database  nodes
 
         fab -H <user@s1>,<user@s2>,<user@s3> -- "service supervisor-database stop"
-        fab -H <user@s1>,<user@s2>,<user@s3>- 'echo "manual" >> /etc/init/supervisor-database.override'
+        fab -H <user@s1>,<user@s2>,<user@s3> -- 'echo "manual" >> /etc/init/supervisor-database.override'
 
 ## 9. Remove old nodes information from the config DB
 9.1 Remove old database nodes from the config DB
