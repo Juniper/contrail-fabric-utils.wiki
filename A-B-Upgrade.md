@@ -108,6 +108,7 @@ Execute from **OLD_CONFIG**
 
 ### 1.6 Stop config services in old config Nodes
 Stop config services (supervisor-config and neutron-server) in the old config nodes to not let any new configuration during the next step of database snapshot/restore
+
 Execute from **OLD_FAB_NODE**
 
     fab stop_cfgm 
