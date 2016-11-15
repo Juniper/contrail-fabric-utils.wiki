@@ -4,7 +4,7 @@ Contrail upgrade procedure to support roll back to old contrail CONTROLLER in ca
 
 ## Keywords: 
 
-    **Contrail CONTROLLER**  - config, database, collector, control and webui Nodes
+    ** Contrail CONTROLLER **  - config, database, collector, control and webui Nodes
     OLD_CONTROLLER_VIP – Virtual IP of the old controller nodes
     NEW_CONTROLLER_VIP – Virtual IP of the new controller nodes
     NEW_FAB_NODE – Node from which fab commands are triggered to provision new controllers (node that contains the new testbed.py)
