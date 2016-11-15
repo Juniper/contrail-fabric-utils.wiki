@@ -30,12 +30,17 @@ It is strongly recommended that cassandra commit logs and cassandra data to be o
     ssd_data_dir = '/var/lib/cassandra/commit_logs_data'
 
 
-Contrail Upgrade Procedure
+# Contrail Upgrade Procedure
 Steps to upgrade contrail cluster is explained below with fab commands and manual commands
-1 Bring up new contrail CONTOLLERS
-Following is the steps to bring up new controllers. Involves installing old database/config package and then upgrading them to newer version. This two step method is followed because in Contrail Release 3.00 cassandra is upgraded to a 2.1.9 version from 1.2.12(Which involves Cassandra SSTables upgrade and intermediate version (2.0.7) upgrade)
 
-1.1 Install OLD contrail package in one of the new config node
+## 1 Bring up new contrail CONTROLLERS
+
+Following is the steps to bring up new controllers. 
+Involves installing old database/config package and then upgrading them to newer version. 
+This two step method is followed because in Contrail Release 3.00 cassandra is upgraded to a 2.1.9 version from 1.2.12(Which involves Cassandra SSTables upgrade and intermediate version (2.0.7) upgrade)
+
+### 1.1 Install OLD contrail package in one of the new config node
+
 Old version of contrail-install-packages needs to be installed in one of the config node to get the new provisioning code, using which the new controllers can be provisioned.
 Copy old contrail-install-packages to one of the new config node
 NEW_FAB_NODE# dpkg -i contrail-install-packages
