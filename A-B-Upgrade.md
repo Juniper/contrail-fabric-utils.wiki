@@ -82,7 +82,7 @@ From **NEW_FAB_NODE**
 Execute from **NEW_FAB_NODE**
 
     fab setup_interface_node: root@<newcontroller1>, root@<newcontroller2>, root@<newcontroller3>
-    (if vm cluster)
+    # (if vm cluster)
     fab all_command:"cat /etc/network/interfaces.d/eth0.cfg  >> /etc/network/interfaces" 
     fab all_command:"sed -i '/source*/d' /etc/network/interfaces"
     fab setup_interface,root@controller1,root@controller2,root@controller3
