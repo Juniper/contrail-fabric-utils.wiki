@@ -3,18 +3,19 @@ Contrail upgrade procedure to support roll back to old contrail CONTROLLER in ca
 
 
 ## Keywords: 
-Contrail CONTROLLER  - config, database, collector, control and webui Nodes
-OLD_CONTROLLER_VIP – Virtual IP of the old controller nodes
-NEW_CONTROLLER_VIP – Virtual IP of the new controller nodes
-NEW_FAB_NODE – Node from which fab commands are triggered to provision new controllers (node that contains the new testbed.py)
-OLD_FAB_NODE – Existing node from which fab commands were triggered to provision the old Cluster
-OLD_DATABASE<n> | OLD_DATABASE<n>_IP – Nth old database node
-NEW_DATABASE<n> | NEW_DATABASE<n>_IP – Nth new database node 
-OLD_CONFIG<n> | OLD_CONFIG<n>_IP – Nth old config node
-NEW_CONFIG<n> | NEW_CONFIG<n>_IP – Nth new config node
-OLD_CONTROL<n> | OLD_CONTROL<n>_IP   – Nth old database node
-NEW_CONTROL<n> | NEW_CONTROL<n>_IP – Nth new config node
-BACKUP_NODE – Node in which the cassandra snapshots and zookeeper data dir is to be backed up
+
+    Contrail CONTROLLER  - config, database, collector, control and webui Nodes
+    OLD_CONTROLLER_VIP – Virtual IP of the old controller nodes
+    NEW_CONTROLLER_VIP – Virtual IP of the new controller nodes
+    NEW_FAB_NODE – Node from which fab commands are triggered to provision new controllers (node that contains the new testbed.py)
+    OLD_FAB_NODE – Existing node from which fab commands were triggered to provision the old Cluster
+    OLD_DATABASE<n> | OLD_DATABASE<n>_IP – Nth old database node
+    NEW_DATABASE<n> | NEW_DATABASE<n>_IP – Nth new database node 
+    OLD_CONFIG<n> | OLD_CONFIG<n>_IP – Nth old config node
+    NEW_CONFIG<n> | NEW_CONFIG<n>_IP – Nth new config node
+    OLD_CONTROL<n> | OLD_CONTROL<n>_IP   – Nth old database node
+    NEW_CONTROL<n> | NEW_CONTROL<n>_IP – Nth new config node
+    BACKUP_NODE – Node in which the cassandra snapshots and zookeeper data dir is to be backed up
 
 
 
