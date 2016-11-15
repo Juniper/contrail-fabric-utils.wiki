@@ -67,55 +67,60 @@ Populate existing testbed.py in **OLD_FAB_NODE** with the parameters required fo
 
 
 ### 1.3 Install OLD RELEASE contrail packages in the new DATABASE AND CONFIG nodes
+From **NEW_FAB_NODE**
 
-    NEW_FAB_NODE# fab install_pkg_node:<old contrail-install-pkg>, root@controller1, root@controller2, root@controller3
-    NEW_FAB_NODE# fab create_install_repo_node: root@controller1, root@controller2, root@controller3
-    NEW_FAB_NODE# fab install_database
-    NEW_FAB_NODE# fab install_cfgm
-    NEW_FAB_NODE# fab install_collector
+    fab install_pkg_node:<old contrail-install-pkg>, root@controller1, root@controller2, root@controller3
+    fab create_install_repo_node: root@controller1, root@controller2, root@controller3
+    fab install_database
+    fab install_cfgm
+    fab install_collector
 
 ### 1.4 Provision the new DATABASE AND CONFIG nodes with OLD RELEASE
+From **NEW_FAB_NODE**
 
-    NEW_FAB_NODE# fab setup_interface_node: root@<newcontroller1>, root@<newcontroller2>, root@<newcontroller3>
-
+    fab setup_interface_node: root@<newcontroller1>, root@<newcontroller2>, root@<newcontroller3>
     (if vm cluster)
-    NEW_FAB_NODE# fab all_command:"cat /etc/network/interfaces.d/eth0.cfg  >> /etc/network/interfaces" 
-    NEW_FAB_NODE# fab all_command:"sed -i '/source*/d' /etc/network/interfaces"
-    NEW_FAB_NODE# fab setup_interface,root@controller1,root@controller2,root@controller3
+    fab all_command:"cat /etc/network/interfaces.d/eth0.cfg  >> /etc/network/interfaces" 
+    fab all_command:"sed -i '/source*/d' /etc/network/interfaces"
+    fab setup_interface,root@controller1,root@controller2,root@controller3
 
-    NEW_FAB_NODE# fab setup_contrail_keepalived   #verify new vip
-    NEW_FAB_NODE# fab setup_database
-    NEW_FAB_NODE# fab verify_database
-    NEW_FAB_NODE# fab setup_rabbitmq_cluster
-    NEW_FAB_NODE# fab setup_cfgm
-    NEW_FAB_NODE# fab verify_cfgm
-    NEW_FAB_NODE# fab setup_collector
-    NEW_FAB_NODE# fab verify_collector
+    fab setup_contrail_keepalived   #verify new vip
+    fab setup_database
+    fab verify_database
+    fab setup_rabbitmq_cluster
+    fab setup_cfgm
+    fab verify_cfgm
+    fab setup_collector
+    fab verify_collector
 
 ### 1.5 ADD THE NEW control node as BGP routers in the OLD CONTROLLERS
+From **OLD_CONFIG**
 
-    OLD_CONFIG# cd /opt/contrail/utils
-    OLD_CONFIG# python provision_control.py --api_server_ip <OLD_CONTROLLER_VIP> --api_server_port 8082 --host_name <NEW_CONTROL1> --host_ip <NEW_CONTROL1_IP> --oper add --admin_user admin --admin_tenant_name admin --admin_password contrail123 --router_asn 64512
+    cd /opt/contrail/utils
+    python provision_control.py --api_server_ip <OLD_CONTROLLER_VIP> --api_server_port 8082 --host_name <NEW_CONTROL1> --host_ip <NEW_CONTROL1_IP> --oper add --admin_user admin --admin_tenant_name admin --admin_password contrail123 --router_asn 64512
     # Verify in GUI that the addition is successful	
-    OLD_CONFIG# python provision_control.py --api_server_ip <OLD_CONTROLLER_VIP> --api_server_port 8082 --host_name <NEW_CONTROL2> --host_ip <NEW_CONTROL2_IP> --oper add --admin_user admin --admin_tenant_name admin --admin_password contrail123 --router_asn 64512
-    OLD_CONFIG# python provision_control.py --api_server_ip <OLD_CONTROLLER_VIP> --api_server_port 8082 --host_name <NEW_CONTROL3> --host_ip <NEW_CONTROL3_IP> --oper add --admin_user admin --admin_tenant_name admin --admin_password contrail123 --router_asn 64512
+    python provision_control.py --api_server_ip <OLD_CONTROLLER_VIP> --api_server_port 8082 --host_name <NEW_CONTROL2> --host_ip <NEW_CONTROL2_IP> --oper add --admin_user admin --admin_tenant_name admin --admin_password contrail123 --router_asn 64512
+    python provision_control.py --api_server_ip <OLD_CONTROLLER_VIP> --api_server_port 8082 --host_name <NEW_CONTROL3> --host_ip <NEW_CONTROL3_IP> --oper add --admin_user admin --admin_tenant_name admin --admin_password contrail123 --router_asn 64512
 
 
 ### 1.6 Stop config services in old config Nodes
 Stop config services (supervisor-config and neutron-server) in the old config nodes to not let any new configuration during the next step of database snapshot/restore
+From **OLD_FAB_NODE**
 
-    OLD_FAB_NODE# fab stop_cfgm 
+    fab stop_cfgm 
     NOTE: No CRUD operations are possible after stopping config services.
 
 ## 2 Backup/Restore Databases
 ### 2.1 BACKUP zookeeper DATABASE
+From **OLD_FAB_NODE**
 
-    OLD_FAB_NODE# fab backup_zookeeper_data
+    fab backup_zookeeper_data
 
 ### 2.2 Snapshot/BACKUP CASSANDRA Database
+From **OLD_FAB_NODE**
 
-    OLD_FAB_NODE# fab backup_cassandra_db
-    OLD_FAB_NODE# fab stop_database
+    fab backup_cassandra_db
+    fab stop_database
 
 ## 3 Restore Databases
 Following are the steps to restore the database (CASSANDRA) from old database to the new database.
