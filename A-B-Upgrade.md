@@ -204,7 +204,7 @@ Execute from **NEW_FAB_NODE**
     Restart all nova services
     service nova-api restart
     service nova-scheduler restart
-service nova-conductor restart
+    service nova-conductor restart
 
 ## 6 Upgrade Computes
 
