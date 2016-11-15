@@ -59,194 +59,218 @@ Populate existing testbed.py in **OLD_FAB_NODE** with the parameters required fo
     ssd_data_dir = '<commit-logs-partition>/commit_logs_data'
     database_dir = '<cassandra-data-partition>/cassandra’
 
-    OLD_FAB_NODE# scp /opt/contail/utils/fabfile/testbeds/testbed.py root@ NEW_FAB_NODE#:/opt/contrail/utils/fabfile/testbeds/testbed.py
+    OLD_FAB_NODE# scp /opt/contail/utils/fabfile/testbeds/testbed.py root@NEW_FAB_NODE#:/opt/contrail/utils/fabfile/testbeds/testbed.py
     NEW_FAB_NODE# vi  fabfile/testbeds/testbed.py 
     Replace the "cfgm/collector/database/control/webui” nodes with new node ip’s/passwords
     Set new contrail_internal_vip in the env.ha section
     Set new contrail_external_vip in case of multi interface setup
 
 
-1.3 Install OLD RELEASE contrail packages in the new DATABASE AND CONFIG nodes
-NEW_FAB_NODE# fab install_pkg_node:<old contrail-install-pkg>, root@controller1, root@controller2, root@controller3
-NEW_FAB_NODE# fab create_install_repo_node: root@controller1, root@controller2, root@controller3
-NEW_FAB_NODE# fab install_database
-NEW_FAB_NODE# fab install_cfgm
-NEW_FAB_NODE# fab install_collector
+### 1.3 Install OLD RELEASE contrail packages in the new DATABASE AND CONFIG nodes
 
-1.4 Provision the new DATABASE AND CONFIG nodes with OLD RELEASE
-NEW_FAB_NODE# fab setup_interface_node: root@<newcontroller1>, root@<newcontroller2>, root@<newcontroller3>
+    NEW_FAB_NODE# fab install_pkg_node:<old contrail-install-pkg>, root@controller1, root@controller2, root@controller3
+    NEW_FAB_NODE# fab create_install_repo_node: root@controller1, root@controller2, root@controller3
+    NEW_FAB_NODE# fab install_database
+    NEW_FAB_NODE# fab install_cfgm
+    NEW_FAB_NODE# fab install_collector
 
-(if vm cluster)
-NEW_FAB_NODE# fab all_command:"cat /etc/network/interfaces.d/eth0.cfg  >> /etc/network/interfaces" 
-NEW_FAB_NODE# fab all_command:"sed -i '/source*/d' /etc/network/interfaces"
-NEW_FAB_NODE# fab setup_interface,root@controller1,root@controller2,root@controller3
+### 1.4 Provision the new DATABASE AND CONFIG nodes with OLD RELEASE
 
-NEW_FAB_NODE# fab setup_contrail_keepalived   #verify new vip
-NEW_FAB_NODE# fab setup_database
-NEW_FAB_NODE# fab verify_database
-NEW_FAB_NODE# fab setup_rabbitmq_cluster
-NEW_FAB_NODE# fab setup_cfgm
-NEW_FAB_NODE# fab verify_cfgm
-NEW_FAB_NODE# fab setup_collector
-NEW_FAB_NODE# fab verify_collector
+    NEW_FAB_NODE# fab setup_interface_node: root@<newcontroller1>, root@<newcontroller2>, root@<newcontroller3>
 
-1.5 ADD THE NEW control node as BGP routers in the OLD CONTROLLERS
-OLD_CONFIG# cd /opt/contrail/utils
-OLD_CONFIG# python provision_control.py --api_server_ip <OLD_CONTROLLER_VIP> --api_server_port 8082 --host_name <NEW_CONTROL1> --host_ip <NEW_CONTROL1_IP> --oper add --admin_user admin --admin_tenant_name admin --admin_password contrail123 --router_asn 64512
-# Verify in GUI	 that the addition is successful	
-OLD_CONFIG# python provision_control.py --api_server_ip <OLD_CONTROLLER_VIP> --api_server_port 8082 --host_name <NEW_CONTROL2> --host_ip <NEW_CONTROL2_IP> --oper add --admin_user admin --admin_tenant_name admin --admin_password contrail123 --router_asn 64512
-OLD_CONFIG# python provision_control.py --api_server_ip <OLD_CONTROLLER_VIP> --api_server_port 8082 --host_name <NEW_CONTROL3> --host_ip <NEW_CONTROL3_IP> --oper add --admin_user admin --admin_tenant_name admin --admin_password contrail123 --router_asn 64512
+    (if vm cluster)
+    NEW_FAB_NODE# fab all_command:"cat /etc/network/interfaces.d/eth0.cfg  >> /etc/network/interfaces" 
+    NEW_FAB_NODE# fab all_command:"sed -i '/source*/d' /etc/network/interfaces"
+    NEW_FAB_NODE# fab setup_interface,root@controller1,root@controller2,root@controller3
+
+    NEW_FAB_NODE# fab setup_contrail_keepalived   #verify new vip
+    NEW_FAB_NODE# fab setup_database
+    NEW_FAB_NODE# fab verify_database
+    NEW_FAB_NODE# fab setup_rabbitmq_cluster
+    NEW_FAB_NODE# fab setup_cfgm
+    NEW_FAB_NODE# fab verify_cfgm
+    NEW_FAB_NODE# fab setup_collector
+    NEW_FAB_NODE# fab verify_collector
+
+### 1.5 ADD THE NEW control node as BGP routers in the OLD CONTROLLERS
+
+    OLD_CONFIG# cd /opt/contrail/utils
+    OLD_CONFIG# python provision_control.py --api_server_ip <OLD_CONTROLLER_VIP> --api_server_port 8082 --host_name <NEW_CONTROL1> --host_ip <NEW_CONTROL1_IP> --oper add --admin_user admin --admin_tenant_name admin --admin_password contrail123 --router_asn 64512
+    # Verify in GUI that the addition is successful	
+    OLD_CONFIG# python provision_control.py --api_server_ip <OLD_CONTROLLER_VIP> --api_server_port 8082 --host_name <NEW_CONTROL2> --host_ip <NEW_CONTROL2_IP> --oper add --admin_user admin --admin_tenant_name admin --admin_password contrail123 --router_asn 64512
+    OLD_CONFIG# python provision_control.py --api_server_ip <OLD_CONTROLLER_VIP> --api_server_port 8082 --host_name <NEW_CONTROL3> --host_ip <NEW_CONTROL3_IP> --oper add --admin_user admin --admin_tenant_name admin --admin_password contrail123 --router_asn 64512
 
 
-1.6 Stop config services in old config Nodes
+### 1.6 Stop config services in old config Nodes
 Stop config services (supervisor-config and neutron-server) in the old config nodes to not let any new configuration during the next step of database snapshot/restore
-OLD_FAB_NODE# fab stop_cfgm 
-NOTE: No CRUD operations are possible after stopping config services.
 
-2 Backup/Restore Databases
-2.1 BACKUP zookeeper DATABASE
-OLD_FAB_NODE# fab backup_zookeeper_data
+    OLD_FAB_NODE# fab stop_cfgm 
+    NOTE: No CRUD operations are possible after stopping config services.
 
-2.2 Snapshot/BACKUP CASSANDRA Database
-OLD_FAB_NODE# fab backup_cassandra_db
-OLD_FAB_NODE# fab stop_database
+## 2 Backup/Restore Databases
+### 2.1 BACKUP zookeeper DATABASE
 
-3 Restore Databases
+    OLD_FAB_NODE# fab backup_zookeeper_data
+
+### 2.2 Snapshot/BACKUP CASSANDRA Database
+
+    OLD_FAB_NODE# fab backup_cassandra_db
+    OLD_FAB_NODE# fab stop_database
+
+## 3 Restore Databases
 Following are the steps to restore the database (CASSANDRA) from old database to the new database.
 
-3.1 MOVE BACKUP DATA TO NEW DATABASE HOSTNAME DIRS
-BACKUP_NODE# cd /root
-BACKUP_NODE# mv OLD_DB1_HOSTNAME_DIR/ NEW_DB1_HOSTNAME_DIR/
-BACKUP_NODE# mv OLD_DB2_HOSTNAME_DIR/ NEW_DB2_HOSTNAME_DIR/
-BACKUP_NODE# mv OLD_DB3_HOSTNAME_DIR/ NEW_DB3_HOSTNAME_DIR/
+###3.1 MOVE BACKUP DATA TO NEW DATABASE HOSTNAME DIRS
 
-3.2 Restore Zookeeper DATA/Cassandra SNAPSHOTS to New database 
-NEW_FAB_NODE# fab restore_zookeeper_data
-NEW_FAB_NODE# fab -R database -- "cd <data_file_directories>;rm -rf configs_db_uuid svc_monitor_keyspace to_bgp_keyspace dm_keyspace"  # NOTE:<data_file_directories> will be found at /etc/cassandra/cassandra.yaml, search for data_file_directories
-NEW_FAB_NODE# fab -R database -- 'mv /opt/contrail/utils/cass-db-restore.sh /opt/contrail/utils/cass-db-restore.sh.old’
-NEW_FAB_NODE# fab -R database -- 'wget -O /opt/contrail/utils/cass-db-restore.sh https://raw.githubusercontent.com/Juniper/contrail-controller/R3.0/src/config/utils/cass-db-restore.sh’
-NEW_FAB_NODE# fab -R database -- 'chmod 755 /opt/contrail/utils/cass-db-restore.sh’
-NEW_FAB_NODE# fab restore_cassandra_db
+    BACKUP_NODE# cd /root
+    BACKUP_NODE# mv OLD_DB1_HOSTNAME_DIR/ NEW_DB1_HOSTNAME_DIR/
+    BACKUP_NODE# mv OLD_DB2_HOSTNAME_DIR/ NEW_DB2_HOSTNAME_DIR/
+    BACKUP_NODE# mv OLD_DB3_HOSTNAME_DIR/ NEW_DB3_HOSTNAME_DIR/
 
-3.3 repair cassandra inconsistent tables
-NEW_FAB_NODE# fab verify_database
-NEW_FAB_NODE# fab -R database -- "nodetool repair"
-Verify Cassandra cluster using node tool status
-NEW_FAB_NODE# fab -R database -- "nodetool status"
+### 3.2 Restore Zookeeper DATA/Cassandra SNAPSHOTS to New database 
 
+    NEW_FAB_NODE# fab restore_zookeeper_data
+    NEW_FAB_NODE# fab -R database -- "cd <data_file_directories>;rm -rf configs_db_uuid svc_monitor_keyspace to_bgp_keyspace dm_keyspace"  # NOTE:<data_file_directories> will be found at /etc/cassandra/cassandra.yaml, search for data_file_directories
+    NEW_FAB_NODE# fab -R database -- 'mv /opt/contrail/utils/cass-db-restore.sh /opt/contrail/utils/cass-db-restore.sh.old’
+    NEW_FAB_NODE# fab -R database -- 'wget -O /opt/contrail/utils/cass-db-restore.sh https://raw.githubusercontent.com/Juniper/contrail-controller/R3.0/src/config/utils/cass-db-restore.sh’
+    NEW_FAB_NODE# fab -R database -- 'chmod 755 /opt/contrail/utils/cass-db-restore.sh’
+    NEW_FAB_NODE# fab restore_cassandra_db
 
-4 Bringup/Upgrade new contrail CONTOLLERS with New Release
-4.1 Install NEW RELEASE contrail packages in the new controller nodes
-NEW_FAB_NODE# fab install_pkg_node:<new contrail-install-pkg>, root@<new_controller1>, root@<new_controller2>, root@<new_controller3>
-NEW_FAB_NODE# fab create_install_repo_node: root@<new_controller1>, root@<new_controller2>, root@<new_controller3>
-NEW_FAB_NODE# fab upgrade_database:<from_rel>,<new contrail-install-pkg>
-NEW_FAB_NODE# fab verify_database
-NEW_FAB_NODE# fab upgrade_config:<from_rel>,<new contrail-install-pkg>
-NEW_FAB_NODE# fab restart_cfgm
-NEW_FAB_NODE# fab verify_cfgm
-NEW_FAB_NODE# fab install_control
-NEW_FAB_NODE# fab upgrade_collector:<from_rel>,<new contrail-install-pkg>
-NEW_FAB_NODE# fab verify_collector
-NEW_FAB_NODE# fab install_webui	
+### 3.3 repair cassandra inconsistent tables
 
-4.2 Provision New Controller nodes 
-NEW_FAB_NODE# fab setup_ha 
-NEW_FAB_NODE# fab fixup_restart_haproxy_in_collector 
-NEW_FAB_NODE# fab setup_control
-NEW_FAB_NODE# fab verify_control
-NEW_FAB_NODE# fab setup_webui	
-NEW_FAB_NODE# fab verify_webui
-NEW_FAB_NODE# fab prov_config
-NEW_FAB_NODE# fab prov_database
-NEW_FAB_NODE# fab prov_analytics
-NEW_FAB_NODE# fab prov_control_bgp
-NEW_FAB_NODE# fab prov_external_bgp
+    NEW_FAB_NODE# fab verify_database
+    NEW_FAB_NODE# fab -R database -- "nodetool repair"
+    Verify Cassandra cluster using node tool status
+    NEW_FAB_NODE# fab -R database -- "nodetool status"
 
 
+## 4 Bringup/Upgrade new contrail CONTOLLERS with New Release
 
+### 4.1 Install NEW RELEASE contrail packages in the new controller nodes
 
-5 Direct Openstack to the new neutron/rabbit
-5.1 Edit Heat.conf in openstack nodes to point new rabbit
-Set  rabbit_host and api-server in /etc/heat/heat.conf file of all openstack nodes to NEW_CONTROLLER_VIP (contrail_internal_vip)
-Set plugin_dirs in heat.conf
-plugin_dirs = /usr/lib/python2.7/dist-packages/vnc_api/gen/heat/resources,/usr/lib/python2.7/dist-packages/contrail_heat/resources
-Restart all heat services
-service heat-api restart; service heat-api-cfn restart; service heat-engine restart
+    NEW_FAB_NODE# fab install_pkg_node:<new contrail-install-pkg>, root@<new_controller1>, root@<new_controller2>, root@<new_controller3>
+    NEW_FAB_NODE# fab create_install_repo_node: root@<new_controller1>, root@<new_controller2>, root@<new_controller3>
+    NEW_FAB_NODE# fab upgrade_database:<from_rel>,<new contrail-install-pkg>
+    NEW_FAB_NODE# fab verify_database
+    NEW_FAB_NODE# fab upgrade_config:<from_rel>,<new contrail-install-pkg>
+    NEW_FAB_NODE# fab restart_cfgm
+    NEW_FAB_NODE# fab verify_cfgm
+    NEW_FAB_NODE# fab install_control
+    NEW_FAB_NODE# fab upgrade_collector:<from_rel>,<new contrail-install-pkg>
+    NEW_FAB_NODE# fab verify_collector
+    NEW_FAB_NODE# fab install_webui	
 
-5.2 Edit nova.conf in openstack nodes to point new neutron/rabbit
-Set  rabbit_host and neutron_url  in /etc/nova/nova.conf file of all openstack nodes to NEW_CONTROLLER_VIP (contrail_internal_vip)
-Restart all nova services
-service nova-api restart
-service nova-scheduler restart
+### 4.2 Provision New Controller nodes 
+
+    NEW_FAB_NODE# fab setup_ha 
+    NEW_FAB_NODE# fab fixup_restart_haproxy_in_collector 
+    NEW_FAB_NODE# fab setup_control
+    NEW_FAB_NODE# fab verify_control
+    NEW_FAB_NODE# fab setup_webui	
+    NEW_FAB_NODE# fab verify_webui
+    NEW_FAB_NODE# fab prov_config
+    NEW_FAB_NODE# fab prov_database
+    NEW_FAB_NODE# fab prov_analytics
+    NEW_FAB_NODE# fab prov_control_bgp
+    NEW_FAB_NODE# fab prov_external_bgp
+
+## 5 Direct Openstack to the new neutron/rabbit
+
+### 5.1 Edit Heat.conf in openstack nodes to point new rabbit
+
+    Set  rabbit_host and api-server in /etc/heat/heat.conf file of all openstack nodes to NEW_CONTROLLER_VIP (contrail_internal_vip)
+    Set plugin_dirs in heat.conf
+    plugin_dirs = /usr/lib/python2.7/dist-packages/vnc_api/gen/heat/resources,/usr/lib/python2.7/dist-packages/contrail_heat/resources
+    Restart all heat services
+    service heat-api restart; service heat-api-cfn restart; service heat-engine restart
+
+### 5.2 Edit nova.conf in openstack nodes to point new neutron/rabbit
+
+    Set  rabbit_host and neutron_url  in /etc/nova/nova.conf file of all openstack nodes to NEW_CONTROLLER_VIP (contrail_internal_vip)
+    Restart all nova services
+    service nova-api restart
+    service nova-scheduler restart
 service nova-conductor restart
-6 Upgrade Computes
-6.1 Upgrade the compute nodes
+
+## 6 Upgrade Computes
+
+### 6.1 Upgrade the compute nodes
 Upgrade the compute nodes, one by one make changes according to section 3.2, 3.3 and then reboot the compute node. Make sure not to reboot the compute node after upgrade before changing the discovery ip in config files
-NEW_FAB_NODE# fab upgrade_compute_node:<old_from_rel>,<path_to_new_package>,root@compute1
+
+    NEW_FAB_NODE# fab upgrade_compute_node:<old_from_rel>,<path_to_new_package>,root@compute1
 	
-6.2 Edit the compute node config files to point to new Discovery server
-Set “[DISCOVERY] server" to NEW_CONTROLLER_VIP in /etc/contrail/contrail-vrouter-agent.conf of all the compute nodes
-Set “DISCOVERY” to NEW_CONTROLLER_VIP   in /etc/contrail/contrail-vrouter-nodemgr.conf file of all the compute nodes
+### 6.2 Edit the compute node config files to point to new Discovery server
 
-6.3 Edit the compute nodes nova config files to point to new Neutron/rabbit
-Set  rabbit_host and neutron_url  in /etc/nova/nova.conf file of all compute nodes to NEW_CONTROLLER_VIP
-Service nova-compute restart
+    Set “[DISCOVERY] server" to NEW_CONTROLLER_VIP in /etc/contrail/contrail-vrouter-agent.conf of all the compute nodes
+    Set “DISCOVERY” to NEW_CONTROLLER_VIP   in /etc/contrail/contrail-vrouter-nodemgr.conf file of all the compute nodes
 
-6.4 Switch the compute nodes to new CONTROLLER
-Repeat steps in section 5.1, 5.2 and 5.3 and reboot compute nodes one by one to switch compute from OLD_CONTROLLER to NEW_CONTROLLER, so that the traffic in the other computes will not be disturbed and the traffic from/to the rebooted compute can be restored after reboot.
-Reboot
-or
-service supervisor-vrouter stop;modprobe -r vrouter;modprobe vrouter;service supervisor-vrouter start;service nova-compute restart
+### 6.3 Edit the compute nodes nova config files to point to new Neutron/rabbit
 
-7 Upgrade Openstack
-7.1 Upgrade the openstack nodes
-NEW_FAB_NODE# fab upgrade_openstack:<old_from_rel>,/path/to/contrail/new/package
+    Set  rabbit_host and neutron_url  in /etc/nova/nova.conf file of all compute nodes to NEW_CONTROLLER_VIP
+    service nova-compute restart
 
-8 Remove old Controllers info from new controller
-8.1 REMOVE the old control nodes information
-NEW_CONFIG# python provision_control.py --api_server_ip  <NEW_CONTROLLER_VIP> --api_server_port 8082 --host_name <OLD_CONTROL1> --host_ip <OLD_CONTROL1_IP> --oper del --admin_user admin --admin_tenant_name admin --admin_password contrail123 --router_asn 64512
-NEW_CONFIG# python provision_control.py --api_server_ip  <NEW_CONTROLLER_VIP> --api_server_port 8082 --host_name <OLD_CONTROL2> --host_ip <OLD_CONTROL2_IP> --oper del --admin_user admin --admin_tenant_name admin --admin_password contrail123 --router_asn 64512
-NEW_CONFIG# python provision_control.py --api_server_ip  <NEW_CONTROLLER_VIP> --api_server_port 8082 --host_name <OLD_CONTROL3> --host_ip <OLD_CONTROL3_IP> --oper del --admin_user admin --admin_tenant_name admin --admin_password contrail123 --router_asn 64512
+### 6.4 Switch the compute nodes to new CONTROLLER
 
+    Repeat steps in section 5.1, 5.2 and 5.3 and reboot compute nodes one by one to switch compute from OLD_CONTROLLER to NEW_CONTROLLER, so that the traffic in the other computes will not be disturbed and the traffic from/to the rebooted compute can be restored after reboot.
+    Reboot
+    or
+    service supervisor-vrouter stop;modprobe -r vrouter;modprobe vrouter;service supervisor-vrouter start;service nova-compute restart
 
-8.2 Remove the old config, database, analytics nodes information
-NEW_CONFIG# python provision_config_node.py --api_server_ip <NEW_CONTROLLER_VIP> --host_name <OLD_CONFIG1> --host_ip <OLD_CONFIG1_IP> --oper del --admin_user admin --admin_tenant_name admin --admin_password contrail123
-NEW_CONFIG# python provision_config_node.py --api_server_ip <NEW_CONTROLLER_VIP> --host_name <OLD_CONFIG2> --host_ip <OLD_CONFIG2_IP> --oper del --admin_user admin --admin_tenant_name admin --admin_password contrail123
-NEW_CONFIG# python provision_config_node.py --api_server_ip <NEW_CONTROLLER_VIP> --host_name <OLD_CONFIG3> --host_ip <OLD_CONFIG3_IP> --oper del --admin_user admin --admin_tenant_name admin --admin_password contrail123
-NEW_CONFIG# python provision_database_node.py --api_server_ip <NEW_CONTROLLER_VIP> --host_name <OLD_DATABASE1> --host_ip  <OLD_DATABASE1_IP>--oper del --admin_user admin --admin_tenant_name admin --admin_password contrail123
-NEW_CONFIG# python provision_database_node.py --api_server_ip <NEW_CONTROLLER_VIP> --host_name <OLD_DATABASE2> --host_ip <OLD_DATABASE2_IP> --oper del --admin_user admin --admin_tenant_name admin --admin_password contrail123
-NEW_CONFIG# python provision_database_node.py --api_server_ip <NEW_CONTROLLER_VIP> --host_name <OLD_DATABASE3> --host_ip  <OLD_DATABASE3_IP> --oper del --admin_user admin --admin_tenant_name admin --admin_password contrail123
-NEW_CONFIG# python provision_analytics_node.py --api_server_ip <NEW_CONTROLLER_VIP> --host_name <OLD_ANALYTICS1> --host_ip <OLD_ANALYTICS1_IP> --oper del --admin_user admin --admin_tenant_name admin --admin_password contrail123
-NEW_CONFIG# python provision_analytics_node.py --api_server_ip <NEW_CONTROLLER_VIP> –host_name <OLD_ANALYTICS2>  --host_ip <OLD_ANALYTICS2_IP> --oper del --admin_user admin --admin_tenant_name admin --admin_password contrail123
-NEW_CONFIG# python provision_analytics_node.py --api_server_ip <NEW_CONTROLLER_VIP> --host_name <OLD_ANALYTICS3> --host_ip <OLD_ANALYTICS3_IP> --oper del --admin_user admin --admin_tenant_name admin --admin_password contrail123
+## 7 Upgrade Openstack
 
+### 7.1 Upgrade the openstack nodes
 
+    NEW_FAB_NODE# fab upgrade_openstack:<old_from_rel>,/path/to/contrail/new/package
 
+## 8 Remove old Controllers info from new controller
 
+### 8.1 REMOVE the old control nodes information
 
-9 Rollong back to OLD controller
+    NEW_CONFIG# python provision_control.py --api_server_ip  <NEW_CONTROLLER_VIP> --api_server_port 8082 --host_name <OLD_CONTROL1> --host_ip <OLD_CONTROL1_IP> --oper del --admin_user admin --admin_tenant_name admin --admin_password contrail123 --router_asn 64512
+    NEW_CONFIG# python provision_control.py --api_server_ip  <NEW_CONTROLLER_VIP> --api_server_port 8082 --host_name <OLD_CONTROL2> --host_ip <OLD_CONTROL2_IP> --oper del --admin_user admin --admin_tenant_name admin --admin_password contrail123 --router_asn 64512
+    NEW_CONFIG# python provision_control.py --api_server_ip  <NEW_CONTROLLER_VIP> --api_server_port 8082 --host_name <OLD_CONTROL3> --host_ip <OLD_CONTROL3_IP> --oper del --admin_user admin --admin_tenant_name admin --admin_password contrail123 --router_asn 64512
+
+### 8.2 Remove the old config, database, analytics nodes information
+
+    NEW_CONFIG# python provision_config_node.py --api_server_ip <NEW_CONTROLLER_VIP> --host_name <OLD_CONFIG1> --host_ip <OLD_CONFIG1_IP> --oper del --admin_user admin --admin_tenant_name admin --admin_password contrail123
+    NEW_CONFIG# python provision_config_node.py --api_server_ip <NEW_CONTROLLER_VIP> --host_name <OLD_CONFIG2> --host_ip <OLD_CONFIG2_IP> --oper del --admin_user admin --admin_tenant_name admin --admin_password contrail123
+    NEW_CONFIG# python provision_config_node.py --api_server_ip <NEW_CONTROLLER_VIP> --host_name <OLD_CONFIG3> --host_ip <OLD_CONFIG3_IP> --oper del --admin_user admin --admin_tenant_name admin --admin_password contrail123
+    NEW_CONFIG# python provision_database_node.py --api_server_ip <NEW_CONTROLLER_VIP> --host_name <OLD_DATABASE1> --host_ip  <OLD_DATABASE1_IP>--oper del --admin_user admin --admin_tenant_name admin --admin_password contrail123
+    NEW_CONFIG# python provision_database_node.py --api_server_ip <NEW_CONTROLLER_VIP> --host_name <OLD_DATABASE2> --host_ip <OLD_DATABASE2_IP> --oper del --admin_user admin --admin_tenant_name admin --admin_password contrail123
+    NEW_CONFIG# python provision_database_node.py --api_server_ip <NEW_CONTROLLER_VIP> --host_name <OLD_DATABASE3> --host_ip  <OLD_DATABASE3_IP> --oper del --admin_user admin --admin_tenant_name admin --admin_password contrail123
+    NEW_CONFIG# python provision_analytics_node.py --api_server_ip <NEW_CONTROLLER_VIP> --host_name <OLD_ANALYTICS1> --host_ip <OLD_ANALYTICS1_IP> --oper del --admin_user admin --admin_tenant_name admin --admin_password contrail123
+    NEW_CONFIG# python provision_analytics_node.py --api_server_ip <NEW_CONTROLLER_VIP> –host_name <OLD_ANALYTICS2>  --host_ip <OLD_ANALYTICS2_IP> --oper del --admin_user admin --admin_tenant_name admin --admin_password contrail123
+    NEW_CONFIG# python provision_analytics_node.py --api_server_ip <NEW_CONTROLLER_VIP> --host_name <OLD_ANALYTICS3> --host_ip <OLD_ANALYTICS3_IP> --oper del --admin_user admin --admin_tenant_name admin --admin_password contrail123
+
+## 9 Rolling back to OLD controller
 In case of post upgrade issues, we can roll back to use the old version of contrail controllers, as we have detached it from the cluster without disturbing its configs and introduced new version of controllers in the above steps.
 
-9.1 Start database and config services in old controller
-OLD_FAB_NODE# fab restart_database
-OLD_FAB_NODE# fab restart_cfgm
+### 9.1 Start database and config services in old controller
 
-9.2 ADD the old control nodes information
-NEW_CONFIG# python provision_control.py --api_server_ip  <NEW_CONTROLLER_VIP> --api_server_port 8082 --host_name <OLD_CONTROL1> --host_ip <OLD_CONTROL1_IP> --oper add --admin_user admin --admin_tenant_name admin --admin_password contrail123 --router_asn 64512
-NEW_CONFIG# python provision_control.py --api_server_ip  <NEW_CONTROLLER_VIP> --api_server_port 8082 --host_name <OLD_CONTROL2> --host_ip <OLD_CONTROL2_IP> --oper add --admin_user admin --admin_tenant_name admin --admin_password contrail123 --router_asn 64512
-NEW_CONFIG# python provision_control.py --api_server_ip  <NEW_CONTROLLER_VIP> --api_server_port 8082 --host_name <OLD_CONTROL3> --host_ip <OLD_CONTROL3_IP> --oper add --admin_user admin --admin_tenant_name admin --admin_password contrail123 --router_asn 64512
+    OLD_FAB_NODE# fab restart_database
+    OLD_FAB_NODE# fab restart_cfgm
 
-9.3 Edit nova.conf in openstack nodes to point OLD neutron/rabbit
-Set rabbit_host and neutron_url  in /etc/nova/nova.conf file of all openstack nodes to OLD_CONTROLLER_VIP
+### 9.2 ADD the old control nodes information
 
-Restart all nova services
+    NEW_CONFIG# python provision_control.py --api_server_ip  <NEW_CONTROLLER_VIP> --api_server_port 8082 --host_name <OLD_CONTROL1> --host_ip <OLD_CONTROL1_IP> --oper add --admin_user admin --admin_tenant_name admin --admin_password contrail123 --router_asn 64512
+    NEW_CONFIG# python provision_control.py --api_server_ip  <NEW_CONTROLLER_VIP> --api_server_port 8082 --host_name <OLD_CONTROL2> --host_ip <OLD_CONTROL2_IP> --oper add --admin_user admin --admin_tenant_name admin --admin_password contrail123 --router_asn 64512
+    NEW_CONFIG# python provision_control.py --api_server_ip  <NEW_CONTROLLER_VIP> --api_server_port 8082 --host_name <OLD_CONTROL3> --host_ip <OLD_CONTROL3_IP> --oper add --admin_user admin --admin_tenant_name admin --admin_password contrail123 --router_asn 64512
 
-9.4 Edit the compute node config files to point to OLD Discovery server
-Set “[DISCOVERY] server" to OLD_CONTROLLER_VIP in /etc/contrail/contrail-vrouter-agent.conf of all the compute nodes
-Set “DISCOVERY” to OLD_CONTROLLER_VIP   in /etc/contrail/contrail-vrouter-nodemgr.conf file of all the compute nodes
-9.5 Edit the compute nodes nova config files to point to OLD Neutron/rabbit
-Set  rabbit_host and neutron_url  in /etc/nova/nova.conf file of all compute nodes to OLD_CONTROLLER_VIP
+### 9.3 Edit nova.conf in openstack nodes to point OLD neutron/rabbit
 
-9.6 Switch the compute nodes to OLD CONTROLLER
-Repeat steps in section 9.3 and 9.5 and restart compute services in compute nodes one by one to switch compute from NEW_CONTROLLER to OLD_CONTROLLER, so that the traffic in the other computes will not be disturbed and the traffic from/to the restarted compute can be restored after restart.
-Service supervisor-vrouter restart; service nova-compute restart
+    Set rabbit_host and neutron_url  in /etc/nova/nova.conf file of all openstack nodes to OLD_CONTROLLER_VIP
+    Restart all nova services
+
+### 9.4 Edit the compute node config files to point to OLD Discovery server
+
+    Set “[DISCOVERY] server" to OLD_CONTROLLER_VIP in /etc/contrail/contrail-vrouter-agent.conf of all the compute nodes
+    Set “DISCOVERY” to OLD_CONTROLLER_VIP   in /etc/contrail/contrail-vrouter-nodemgr.conf file of all the compute nodes
+
+### 9.5 Edit the compute nodes nova config files to point to OLD Neutron/rabbit
+
+    Set  rabbit_host and neutron_url  in /etc/nova/nova.conf file of all compute nodes to OLD_CONTROLLER_VIP
+
+### 9.6 Switch the compute nodes to OLD CONTROLLER
+
+    Repeat steps in section 9.3 and 9.5 and restart compute services in compute nodes one by one to switch compute from NEW_CONTROLLER to OLD_CONTROLLER, so that the traffic in the other computes will not be disturbed and the traffic from/to the restarted compute can be restored after restart.
+    service supervisor-vrouter restart; service nova-compute restart
