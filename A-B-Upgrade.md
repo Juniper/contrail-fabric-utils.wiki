@@ -151,8 +151,7 @@ Execute from **NEW_FAB_NODE**
 Execute from **NEW_FAB_NODE**
 
     fab verify_database
-    fab -R database -- "nodetool repair"
-    Verify Cassandra cluster using node tool status
+    # Verify Cassandra cluster using node tool status
     fab -R database -- "nodetool status"
 
 
