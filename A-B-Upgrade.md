@@ -20,14 +20,14 @@ Contrail upgrade procedure to support roll back to old contrail CONTROLLER in ca
 
 # Disk and partitioning recommendation:
 It is strongly recommended that cassandra commit logs and cassandra data to be on different disks. Recommendation is the following,
-- 2 separate local disks - one for commit logs and one for data
-- those can be set in testbed.py as the following parameters so the fab scripts will do the provisioning appropriately
+- 2 separate local disks - one for commit logs and one for data those can be set in testbed.py as the following parameters so the fab scripts will do the provisioning appropriately
 - database_dir = '<cassandra-data-partition>/cassandra’
 - ssd_data_dir = '<commit-logs-partition>/commit_logs_data'
-### Example : 
 
-   database_dir = '/var/lib/cassandra/mydata'
-   ssd_data_dir = '/var/lib/cassandra/commit_logs_data'
+### Example:
+
+    database_dir = '/var/lib/cassandra/mydata'
+    ssd_data_dir = '/var/lib/cassandra/commit_logs_data'
 
 
 Contrail Upgrade Procedure
