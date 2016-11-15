@@ -34,36 +34,36 @@ It is strongly recommended that cassandra commit logs and cassandra data to be o
 Steps to upgrade contrail cluster is explained below with fab commands and manual commands
 
 ## 1 Bring up new contrail CONTROLLERS
-
 Following is the steps to bring up new controllers. 
 Involves installing old database/config package and then upgrading them to newer version. 
 This two step method is followed because in Contrail Release 3.00 cassandra is upgraded to a 2.1.9 version from 1.2.12(Which involves Cassandra SSTables upgrade and intermediate version (2.0.7) upgrade)
 
 ### 1.1 Install OLD contrail package in one of the new config node
-
 Old version of contrail-install-packages needs to be installed in one of the config node to get the new provisioning code, using which the new controllers can be provisioned.
 Copy old contrail-install-packages to one of the new config node
-NEW_FAB_NODE# dpkg -i contrail-install-packages
-NEW_FAB_NODE# /opt/contrail/contrail_packages/setup.sh
 
-1.2 Create new testbed.py
+    NEW_FAB_NODE# dpkg -i contrail-install-packages
+    NEW_FAB_NODE# /opt/contrail/contrail_packages/setup.sh
+
+### 1.2 Create new testbed.py
 New testbed.py should be created in the one of the new database node to provision the new contrail databases
-Populate existing testbed.py in OLD_FAB_NODE with the parameters required for backup/restore of databases(cassandra/zookeeper), following are the parameters,
-backup_node="root@x.y.x.z"
-cassandra_backup="custom "
-backup_db_path = ["/root/ "]
-skip_keyspace=["DISCOVERY_SERVER",  "system_traces",  "system"]  # Add ContrailAnalytics|ContrailAnalyticsCql if it needs to be skipped during backup/restore 
-Populate ‘backup’ role in env.roledefs with backup_node and set root password for the backup_node in env.password
-Populate existing testbed.py with the parameters required for separate database and ssd dir locations
+Populate existing testbed.py in **OLD_FAB_NODE** with the parameters required for backup/restore of databases(cassandra/zookeeper), following are the parameters,
 
-ssd_data_dir = '<commit-logs-partition>/commit_logs_data'
-database_dir = '<cassandra-data-partition>/cassandra’
+    backup_node="root@x.y.x.z"
+    cassandra_backup="custom "
+    backup_db_path = ["/root/ "]
+    skip_keyspace=["DISCOVERY_SERVER",  "system_traces",  "system"]  # Add ContrailAnalytics|ContrailAnalyticsCql if it needs to be skipped during backup/restore 
+    Populate ‘backup’ role in env.roledefs with backup_node and set root password for the backup_node in env.password
+    Populate existing testbed.py with the parameters required for separate database and ssd dir locations
 
-OLD_FAB_NODE# scp /opt/contail/utils/fabfile/testbeds/testbed.py root@ NEW_FAB_NODE#:/opt/contrail/utils/fabfile/testbeds/testbed.py
-NEW_FAB_NODE# vi  fabfile/testbeds/testbed.py 
-Replace the "cfgm/collector/database/control/webui” nodes with new node ip’s/passwords
-Set new contrail_internal_vip in the env.ha section
-Set new contrail_external_vip in case of multi interface setup
+    ssd_data_dir = '<commit-logs-partition>/commit_logs_data'
+    database_dir = '<cassandra-data-partition>/cassandra’
+
+    OLD_FAB_NODE# scp /opt/contail/utils/fabfile/testbeds/testbed.py root@ NEW_FAB_NODE#:/opt/contrail/utils/fabfile/testbeds/testbed.py
+    NEW_FAB_NODE# vi  fabfile/testbeds/testbed.py 
+    Replace the "cfgm/collector/database/control/webui” nodes with new node ip’s/passwords
+    Set new contrail_internal_vip in the env.ha section
+    Set new contrail_external_vip in case of multi interface setup
 
 
 1.3 Install OLD RELEASE contrail packages in the new DATABASE AND CONFIG nodes
