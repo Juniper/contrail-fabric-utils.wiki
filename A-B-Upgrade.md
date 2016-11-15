@@ -213,7 +213,7 @@ Upgrade the compute nodes, one by one make changes according to section 3.2, 3.3
 
 Repeat steps in section 5.1, 5.2 and 5.3 and reboot compute nodes one by one to switch compute from OLD_CONTROLLER to NEW_CONTROLLER, so that the traffic in the other computes will not be disturbed and the traffic from/to the rebooted compute can be restored after reboot.
 
-    Reboot
+    reboot
     or
     service supervisor-vrouter stop;modprobe -r vrouter;modprobe vrouter;service supervisor-vrouter start;service nova-compute restart
 
