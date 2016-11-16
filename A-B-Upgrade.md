@@ -154,12 +154,13 @@ Execute from **NEW_FAB_NODE**,
     # Verify Cassandra cluster using node tool status
     fab -R database -- "nodetool status"
     fab restart_cfgm
+    fab verify_cfgm
 
 Execute from **CONFIG_NODE**,
 
-    # Make sure the opbects created in old database are available in new cassandra after restore
-    curl -u admin:c0ntrail123 http://localhost:8095/virtual-networks | python -m json.tool
-    curl -u admin:c0ntrail123 http://localhost:8095/virtual-machines | python -m json.tool
+    # Make sure the objects created in old database are available in new cassandra after restore
+    curl -u <adminUser>:<adminPassword> http://localhost:8095/virtual-networks | python -m json.tool
+    curl -u <adminUser>:<adminPassword> http://localhost:8095/virtual-machines | python -m json.tool
 
 
 ## 4 Bring-up/Upgrade new contrail CONTROLLERS with New Release
