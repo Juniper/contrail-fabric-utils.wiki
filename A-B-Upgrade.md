@@ -172,6 +172,9 @@ Execute from **NEW_FAB_NODE**
     fab create_install_repo_node: root@<new_controller1>, root@<new_controller2>, root@<new_controller3>
     fab upgrade_database:<from_rel>,<new contrail-install-pkg>
     fab verify_database
+    # Make sure the objects created in old database are available in new after Cassandra upgrade
+    curl -u <adminUser>:<adminPassword> http://localhost:8095/virtual-networks | python -m json.tool
+    curl -u <adminUser>:<adminPassword> http://localhost:8095/virtual-machines | python -m json.tool
     fab upgrade_config:<from_rel>,<new contrail-install-pkg>
     fab restart_cfgm
     fab verify_cfgm
