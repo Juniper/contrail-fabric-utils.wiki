@@ -141,7 +141,6 @@ Execute from **BACKUP_NODE**
 Execute from **NEW_FAB_NODE**
 
     fab restore_zookeeper_data
-    fab -R database -- "cd <data_file_directories>;rm -rf config_db_uuid svc_monitor_keyspace to_bgp_keyspace dm_keyspace"  # NOTE:<data_file_directories> will be found at /etc/cassandra/cassandra.yaml, search for data_file_directories
     fab -R database -- 'mv /opt/contrail/utils/cass-db-restore.sh /opt/contrail/utils/cass-db-restore.sh.old’
     fab -R database -- 'wget -O /opt/contrail/utils/cass-db-restore.sh https://raw.githubusercontent.com/Juniper/contrail-controller/R3.0/src/config/utils/cass-db-restore.sh’
     fab -R database -- 'chmod 755 /opt/contrail/utils/cass-db-restore.sh’
