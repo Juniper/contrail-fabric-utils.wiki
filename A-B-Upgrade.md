@@ -141,12 +141,14 @@ Execute from **BACKUP_NODE**
 Execute from **NEW_FAB_NODE**
 
     # fab stop_cfgm_db # Required only in case of spilt DB.
+    fab -R database -- "service contrail-database stop"
     fab restore_zookeeper_data
     fab -R database -- 'mv /opt/contrail/utils/cass-db-restore.sh /opt/contrail/utils/cass-db-restore.sh.old’
     fab -R database -- 'wget -O /opt/contrail/utils/cass-db-restore.sh https://raw.githubusercontent.com/Juniper/contrail-controller/R3.2/src/config/utils/cass-db-restore.sh’
     fab -R database -- 'chmod 755 /opt/contrail/utils/cass-db-restore.sh’
     fab stop_collector
     fab restore_cassandra_db
+    fab -R database -- "service contrail-database start"
     # fab start_cfgm_db # Required only in case of spilt DB.
 
 ### 3.3 Verify restored cassandra database
