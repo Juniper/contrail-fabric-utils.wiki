@@ -142,6 +142,7 @@ Execute from **NEW_FAB_NODE**
 
     # fab stop_cfgm_db # Required only in case of spilt DB.
     fab -R database -- "service contrail-database stop"
+    #OPTIONAL(ONLY IF SPLIT-DB SETUP): fab -R cfgm -- "service contrail-database stop"
     fab restore_zookeeper_data
     fab -R database -- 'mv /opt/contrail/utils/cass-db-restore.sh /opt/contrail/utils/cass-db-restore.sh.old’
     fab -R database -- 'wget -O /opt/contrail/utils/cass-db-restore.sh https://raw.githubusercontent.com/Juniper/contrail-controller/R3.2/src/config/utils/cass-db-restore.sh’
