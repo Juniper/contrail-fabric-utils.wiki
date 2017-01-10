@@ -136,13 +136,17 @@ Execute from **BACKUP_NODE**
     mv OLD_DB1_HOSTNAME_DIR/ NEW_DB1_HOSTNAME_DIR/
     mv OLD_DB2_HOSTNAME_DIR/ NEW_DB2_HOSTNAME_DIR/
     mv OLD_DB3_HOSTNAME_DIR/ NEW_DB3_HOSTNAME_DIR/
+    
+    #OPTIONAL(ONLY IF SPLIT-DB SETUP):
+    mv OLD_CFGM1_HOSTNAME_DIR/ NEW_CFGM1_HOSTNAME_DIR/
+    mv OLD_CFGM2_HOSTNAME_DIR/ NEW_CFGM2_HOSTNAME_DIR/
+    mv OLD_CFGM3_HOSTNAME_DIR/ NEW_CFGM3_HOSTNAME_DIR/
 
 ### 3.2 Restore Zookeeper DATA/Cassandra SNAPSHOTS to New database 
 Execute from **NEW_FAB_NODE**
 
-    # fab stop_cfgm_db # Required only in case of spilt DB.
+    #OPTIONAL(ONLY IF SPLIT-DB SETUP): fab stop_cfgm_db
     fab -R database -- "service contrail-database stop"
-    #OPTIONAL(ONLY IF SPLIT-DB SETUP): fab -R cfgm -- "service contrail-database stop"
     fab restore_zookeeper_data
     fab -R database -- 'mv /opt/contrail/utils/cass-db-restore.sh /opt/contrail/utils/cass-db-restore.sh.old’
     fab -R database -- 'wget -O /opt/contrail/utils/cass-db-restore.sh https://raw.githubusercontent.com/Juniper/contrail-controller/R3.2/src/config/utils/cass-db-restore.sh’
@@ -150,7 +154,7 @@ Execute from **NEW_FAB_NODE**
     fab stop_collector
     fab restore_cassandra_db
     fab -R database -- "service contrail-database start"
-    # fab start_cfgm_db # Required only in case of spilt DB.
+    #OPTIONAL(ONLY IF SPLIT-DB SETUP): fab restart_cfgm_db
 
 ### 3.3 Verify restored cassandra database
 Execute from **NEW_FAB_NODE**,
@@ -158,6 +162,7 @@ Execute from **NEW_FAB_NODE**,
     fab verify_database
     # Verify Cassandra cluster using node tool status
     fab -R database -- "nodetool status"
+    #OPTIONAL(ONLY IF SPLIT-DB SETUP): fab -R database -- "nodetool status"
     fab restart_cfgm
     fab verify_cfgm
 
