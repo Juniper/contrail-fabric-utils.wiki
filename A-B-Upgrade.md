@@ -40,6 +40,7 @@ Following is the steps to bring up new controllers.
 Involves installing old database/config package and then upgrading them to newer version. 
 This two step method is followed because in Contrail Release 3.00 cassandra is upgraded to a 2.1.9 version from 1.2.12(Which involves Cassandra SSTables upgrade and intermediate version (2.0.7) upgrade)
 
+
 ### 1.1 Install OLD contrail package in one of the new config node
 Old version of contrail-install-packages needs to be installed in one of the config node to get the new provisioning code, using which the new controllers can be provisioned.
 Copy old contrail-install-packages to one of the new config node
@@ -47,6 +48,7 @@ Execute from **NEW_FAB_NODE**
 
     dpkg -i contrail-install-packages
     /opt/contrail/contrail_packages/setup.sh
+
 
 ### 1.2 Create new testbed.py
 New testbed.py should be created in the one of the new database node to provision the new contrail databases
@@ -78,6 +80,7 @@ From **NEW_FAB_NODE**
     fab install_cfgm
     fab install_collector
 
+
 ### 1.4 Provision the new database and config nodes with old release
 Execute from **NEW_FAB_NODE**
 
@@ -91,26 +94,72 @@ Execute from **NEW_FAB_NODE**
     fab setup_database
     fab verify_database
 
+OPTIONAL(ONLY IF SPLIT-DB SETUP):  
+ 
+    fab setup_database_node:<root@OLD_CFGM_NODE1>,<root@OLD_CFGM_NODE2>,<root@OLD_CFGM_NODE3>
 
-### 1.5 Collect the tokens from the old cassandra nodes 
+
+### 1.5 Collect the schema and tokens from the old cassandra nodes 
 Execute from **OLD_FAB_NODE**
 
+    fab -R database -- mkdir -p /tmp/tokens/
 
-### 1.6 Restart new cassandra with the initial_tokens from old cassandra nodes
+    cqlsh <OLD_DATABASE_NODE_CTRL_IP1> -e 'DESCRIBE SCHEMA' > /tmp/tokens/schema.cql
+
+    fab -H <root@OLD_DATABASE_NODE1> -- "nodetool ring | grep <OLD_DATABASE_NODE_CTRL_IP1> | awk '{print \$NF \",\"}' | xargs > /tmp/tokens/initial_tokens" 
+     fab -H <root@OLD_DATABASE_NODE2> -- "nodetool ring | grep <OLD_DATABASE_NODE_CTRL_IP2> | awk '{print \$NF \",\"}' | xargs > /tmp/tokens/initial_tokens"
+    fab -H <root@OLD_DATABASE_NODE3> -- "nodetool ring | grep <OLD_DATABASE_NODE_CTRL_IP3> | awk '{print \$NF \",\"}' | xargs > /tmp/tokens/initial_tokens"
+
+    fab copydir:/tmp/tokens,src_host=<OLD_DATABASE_NODE1>,dst_host=<NEW_DATABASE_NODE1>
+    fab copydir:/tmp/tokens,src_host=<OLD_DATABASE_NODE2>,dst_host=<NEW_DATABASE_NODE2>
+    fab copydir:/tmp/tokens,src_host=<OLD_DATABASE_NODE3>,dst_host=<NEW_DATABASE_NODE3>
+
+OPTIONAL(ONLY IF SPLIT-DB SETUP):  
+
+    fab -R cfgm -- mkdir -p /tmp/tokens/
+
+    cqlsh <OLD_CFGM_NODE_CTRL_IP1> -e 'DESCRIBE SCHEMA' > /tmp/tokens/schema.cql
+
+    fab -H <root@OLD_CFGM_NODE1> -- "nodetool ring | grep <OLD_CFGM_NODE_CTRL_IP1> | awk '{print \$NF \",\"}' | xargs > /tmp/tokens/initial_tokens" 
+     fab -H <root@OLD_CFGM_NODE2> -- "nodetool ring | grep <OLD_CFGM_NODE_CTRL_IP2> | awk '{print \$NF \",\"}' | xargs > /tmp/tokens/initial_tokens"
+    fab -H <root@OLD_CFGM_NODE3> -- "nodetool ring | grep <OLD_CFGM_NODE_CTRL_IP3> | awk '{print \$NF \",\"}' | xargs > /tmp/tokens/initial_tokens"
+
+    fab copydir:/tmp/tokens,src_host=<root@OLD_CFGM_NODE1>,dst_host=<root@NEW_CFGM_NODE1>
+    fab copydir:/tmp/tokens,src_host=<root@OLD_CFGM_NODE2>,dst_host=<root@NEW_CFGM_NODE2>
+    fab copydir:/tmp/tokens,src_host=<root@OLD_CFGM_NODE3>,dst_host=<root@NEW_CFGM_NODE3>
+
+
+### 1.6 Update cassandra conf with the initial_tokens/bootstrap settings
 Execute from **NEW_FAB_NODE**
 
+    fab stop_database
+    fab -R database -- "service contrail-database stop"
+    fab -R database -- "rm -rf <database_dir>/system/*"   # 'database_dir' set in the testbed.py
+    fab -R database -- 'echo "initial_token: $(cat /tmp/tokens/initial_tokens)" >> /etc/cassandra/cassandra.yaml'
+    fab -R database -- "sudo sed -i '$ a\auto_bootstrap: false' /etc/cassandra/cassandra.yaml"
+    fab -R database -- "sed -i '$ a\JVM_OPTS=\"\$JVM_OPTS -Dcassandra.load_ring_state=false\"' /etc/cassandra/cassandra-env.sh"
+    fab start_database
+    fab -R database -- "service contrail-database start"
+    netstat -nalp | grep 9042 # make sure cqlsh port is open, wait for it
+    cqlsh <OLD_DATABASE_NODE1> -f /tmp/tokens/schema.cql
+    fab -R database -- "nodetool status" # Make sure all the cassandra nodes in the cluster displays (UN)-(Up/Normal)
 
-### 1.7 Provision the new config and collector nodes with old release
-Execute from **NEW_FAB_NODE**
+OPTIONAL(ONLY IF SPLIT-DB SETUP):
 
-    fab setup_rabbitmq_cluster
-    fab setup_cfgm
-    fab verify_cfgm
-    fab setup_collector
-    fab verify_collector
+    fab stop_cfgm_db
+    fab -R cfgm -- "service contrail-database stop"
+    fab -R cfgm -- "rm -rf <database_dir>/system/*"   # 'database_dir' set in the testbed.py
+    fab -R cfgm -- 'echo "initial_token: $(cat /tmp/tokens/initial_tokens)" >> /etc/cassandra/cassandra.yaml'
+    fab -R cfgm -- "sudo sed -i '$ a\auto_bootstrap: false' /etc/cassandra/cassandra.yaml"
+    fab -R cfgm -- "sed -i '$ a\JVM_OPTS=\"\$JVM_OPTS -Dcassandra.load_ring_state=false\"' /etc/cassandra/cassandra-env.sh"
+    fab start_cfgm_db
+    fab -R cfgm -- "service contrail-database start"
+    netstat -nalp | grep 9042 # make sure cqlsh port is open, wait for it
+    cqlsh <OLD_CFGM_NODE1> -f /tmp/tokens/schema.cql
+    fab -R cfgm -- "nodetool status" # Make sure all the cassandra nodes in the cluster displays (UN)-(Up/Normal)
 
 
-### 1.8 Add the new control node as BGP routers in the old controllers
+### 1.7 Add the new control node as BGP routers in the old controllers
 Execute from **OLD_CONFIG**
 
     cd /opt/contrail/utils
@@ -120,7 +169,7 @@ Execute from **OLD_CONFIG**
     python provision_control.py --api_server_ip <OLD_CONTROLLER_VIP> --api_server_port 8082 --host_name <NEW_CONTROL3> --host_ip <NEW_CONTROL3_IP> --oper add --admin_user admin --admin_tenant_name admin --admin_password contrail123 --router_asn 64512
 
 
-### 1.9 Stop config services in old config Nodes
+### 1.8 Stop config services in old config Nodes
 Stop config services (supervisor-config and neutron-server) in the old config nodes to not let any new configuration during the next step of database snapshot/restore
 
 Execute from **OLD_FAB_NODE**
@@ -129,7 +178,8 @@ Execute from **OLD_FAB_NODE**
     NOTE: No CRUD operations are possible after stopping config services.
 
 
-## 2 Backup/Restore Databases
+
+## 2 Backup Databases
 ### 2.1 Backup zookeeper database
 Execute from **OLD_FAB_NODE**
 
@@ -140,6 +190,8 @@ Execute from **OLD_FAB_NODE**
 
     fab backup_cassandra_db
     fab stop_database
+
+
 
 ## 3 Restore Databases
 Following are the steps to restore the database (CASSANDRA) from old database to the new database.
@@ -152,10 +204,12 @@ Execute from **BACKUP_NODE**
     mv OLD_DB2_HOSTNAME_DIR/ NEW_DB2_HOSTNAME_DIR/
     mv OLD_DB3_HOSTNAME_DIR/ NEW_DB3_HOSTNAME_DIR/
     
-    #OPTIONAL(ONLY IF SPLIT-DB SETUP):
+OPTIONAL(ONLY IF SPLIT-DB SETUP):
+
     mv OLD_CFGM1_HOSTNAME_DIR/ NEW_CFGM1_HOSTNAME_DIR/
     mv OLD_CFGM2_HOSTNAME_DIR/ NEW_CFGM2_HOSTNAME_DIR/
     mv OLD_CFGM3_HOSTNAME_DIR/ NEW_CFGM3_HOSTNAME_DIR/
+
 
 ### 3.2 Restore Zookeeper DATA/Cassandra SNAPSHOTS to New database 
 Execute from **NEW_FAB_NODE**
@@ -163,13 +217,13 @@ Execute from **NEW_FAB_NODE**
     #OPTIONAL(ONLY IF SPLIT-DB SETUP): fab stop_cfgm_db
     fab -R database -- "service contrail-database stop"
     fab restore_zookeeper_data
-    fab -R database -- 'mv /opt/contrail/utils/cass-db-restore.sh /opt/contrail/utils/cass-db-restore.sh.old’
-    fab -R database -- 'wget -O /opt/contrail/utils/cass-db-restore.sh https://raw.githubusercontent.com/Juniper/contrail-controller/R3.2/src/config/utils/cass-db-restore.sh’
-    fab -R database -- 'chmod 755 /opt/contrail/utils/cass-db-restore.sh’
-    fab stop_collector
+    fab -R database,cfgm -- 'mv /opt/contrail/utils/cass-db-restore.sh /opt/contrail/utils/cass-db-restore.sh.old’
+    fab -R database,cfgm -- 'wget -O /opt/contrail/utils/cass-db-restore.sh https://raw.githubusercontent.com/Juniper/contrail-controller/R3.2/src/config/utils/cass-db-restore.sh’
+    fab -R database,cfgm  -- 'chmod 755 /opt/contrail/utils/cass-db-restore.sh’
     fab restore_cassandra_db
     fab -R database -- "service contrail-database start"
     #OPTIONAL(ONLY IF SPLIT-DB SETUP): fab restart_cfgm_db
+
 
 ### 3.3 Verify restored cassandra database
 Execute from **NEW_FAB_NODE**,
@@ -177,15 +231,25 @@ Execute from **NEW_FAB_NODE**,
     fab verify_database
     # Verify Cassandra cluster using node tool status
     fab -R database -- "nodetool status"
-    #OPTIONAL(ONLY IF SPLIT-DB SETUP): fab -R database -- "nodetool status"
-    fab restart_cfgm
+    #OPTIONAL(ONLY IF SPLIT-DB SETUP): fab -R cfgm -- "nodetool status"
+
+
+### 3.4 Provision the new config and collector nodes with old release
+Execute from **NEW_FAB_NODE**
+
+    fab setup_rabbitmq_cluster
+    fab setup_cfgm
     fab verify_cfgm
+    fab setup_collector
+    fab verify_collector
+    fab -R cfgm -- "contrail-status"   # Make sure database/config/collector services are up
 
 Execute from **CONFIG_NODE**,
 
-    # Make sure the objects created in old database are available in new cassandra after restore
+    # Make sure that the objects created in old database are available in new cassandra after restore
     curl -u <adminUser>:<adminPassword> http://localhost:8095/virtual-networks | python -m json.tool
     curl -u <adminUser>:<adminPassword> http://localhost:8095/virtual-machines | python -m json.tool
+
 
 
 ## 4 Bring-up/Upgrade new contrail CONTROLLERS with New Release
