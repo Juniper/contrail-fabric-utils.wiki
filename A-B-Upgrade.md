@@ -90,13 +90,19 @@ Execute from **NEW_FAB_NODE**
     fab setup_contrail_keepalived   #verify new vip
     fab setup_database
     fab verify_database
+
+
+### 1.5 Provision the new config and collector nodes with old release
+Execute from **NEW_FAB_NODE**
+
     fab setup_rabbitmq_cluster
     fab setup_cfgm
     fab verify_cfgm
     fab setup_collector
     fab verify_collector
 
-### 1.5 Add the new control node as BGP routers in the old controllers
+
+### 1.6 Add the new control node as BGP routers in the old controllers
 Execute from **OLD_CONFIG**
 
     cd /opt/contrail/utils
@@ -106,7 +112,7 @@ Execute from **OLD_CONFIG**
     python provision_control.py --api_server_ip <OLD_CONTROLLER_VIP> --api_server_port 8082 --host_name <NEW_CONTROL3> --host_ip <NEW_CONTROL3_IP> --oper add --admin_user admin --admin_tenant_name admin --admin_password contrail123 --router_asn 64512
 
 
-### 1.6 Stop config services in old config Nodes
+### 1.7 Stop config services in old config Nodes
 Stop config services (supervisor-config and neutron-server) in the old config nodes to not let any new configuration during the next step of database snapshot/restore
 
 Execute from **OLD_FAB_NODE**
