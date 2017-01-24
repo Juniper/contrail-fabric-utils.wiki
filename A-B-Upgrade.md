@@ -219,7 +219,7 @@ Execute from **NEW_FAB_NODE**
     fab restore_zookeeper_data
     fab -R database,cfgm -- 'mv /opt/contrail/utils/cass-db-restore.sh /opt/contrail/utils/cass-db-restore.sh.old'
     fab -R database,cfgm -- 'wget -O /opt/contrail/utils/cass-db-restore.sh https://raw.githubusercontent.com/Juniper/contrail-controller/R3.2/src/config/utils/cass-db-restore.sh'
-    fab -R database,cfgm  -- 'chmod 755 /opt/contrail/utils/cass-db-restore.sh’
+    fab -R database,cfgm  -- 'chmod 755 /opt/contrail/utils/cass-db-restore.sh'
     fab restore_cassandra_db
     fab -R database -- "service contrail-database start"
     #OPTIONAL(ONLY IF SPLIT-DB SETUP): fab restart_cfgm_db
