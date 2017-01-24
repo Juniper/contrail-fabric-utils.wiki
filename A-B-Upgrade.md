@@ -141,7 +141,7 @@ Execute from **NEW_FAB_NODE**
     fab start_database
     fab -R database -- "service contrail-database start"
     netstat -nalp | grep 9042 # make sure cqlsh port is open, wait for it
-    cqlsh <OLD_DATABASE_NODE1> -f /tmp/tokens/schema.cql
+    cqlsh <OLD_DATABASE_NODE_CTRL_IP1> -f /tmp/tokens/schema.cql
     fab -R database -- "nodetool status" # Make sure all the cassandra nodes in the cluster displays (UN)-(Up/Normal)
 
 OPTIONAL(ONLY IF SPLIT-DB SETUP):
