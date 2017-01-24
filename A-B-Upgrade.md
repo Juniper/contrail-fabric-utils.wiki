@@ -74,8 +74,8 @@ Populate existing testbed.py in **OLD_FAB_NODE** with the parameters required fo
 ### 1.3 Install old release contrail packages in the new database and config nodes
 From **NEW_FAB_NODE**
 
-    fab install_pkg_node:<old contrail-install-pkg>, root@controller1, root@controller2, root@controller3
-    fab create_install_repo_node: root@controller1, root@controller2, root@controller3
+    fab install_pkg_node:<old contrail-install-pkg>,root@newcontroller1,root@newcontroller2,root@newcontroller3
+    fab create_install_repo_node: root@newcontroller1,root@newcontroller2,root@newcontroller3
     fab install_database
     fab install_cfgm
     fab install_collector
