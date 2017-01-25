@@ -244,7 +244,7 @@ Execute from **NEW_FAB_NODE**
     fab verify_collector
     fab -R cfgm -- "contrail-status"   # Make sure database/config/collector services are up
 
-Execute from **CONFIG_NODE**,
+Execute from **NEW_CONFIG_NODE**,
 
     # Make sure that the objects created in old database are available in new cassandra after restore
     curl -u <adminUser>:<adminPassword> http://localhost:8095/virtual-networks | python -m json.tool
