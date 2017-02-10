@@ -211,12 +211,11 @@ OPTIONAL(ONLY IF SPLIT-DB SETUP):
     mv OLD_CFGM3_HOSTNAME_DIR/ NEW_CFGM3_HOSTNAME_DIR/
 
 
-### 3.2 Restore Zookeeper DATA/Cassandra SNAPSHOTS to New database 
+### 3.2 Restore Cassandra SNAPSHOTS to New database 
 Execute from **NEW_FAB_NODE**
 
     #OPTIONAL(ONLY IF SPLIT-DB SETUP): fab stop_cfgm_db
     fab -R database -- "service contrail-database stop"
-    fab restore_zookeeper_data
     fab -R database,cfgm -- 'mv /opt/contrail/utils/cass-db-restore.sh /opt/contrail/utils/cass-db-restore.sh.old'
     fab -R database,cfgm -- 'wget -O /opt/contrail/utils/cass-db-restore.sh https://raw.githubusercontent.com/Juniper/contrail-controller/R3.2/src/config/utils/cass-db-restore.sh'
     fab -R database,cfgm  -- 'chmod 755 /opt/contrail/utils/cass-db-restore.sh'
@@ -234,12 +233,22 @@ Execute from **NEW_FAB_NODE**,
     #OPTIONAL(ONLY IF SPLIT-DB SETUP): fab -R cfgm -- "nodetool status"
 
 
-### 3.4 Provision the new config and collector nodes with old release
+### 3.4 Provision the new config nodes with old release
 Execute from **NEW_FAB_NODE**
 
     fab setup_rabbitmq_cluster
     fab setup_cfgm
     fab verify_cfgm
+
+### 3.5 Restore Zookeeper DATA to new node
+Execute from **NEW_FAB_NODE**
+
+    fab restore_zookeeper_data
+    fab restart_cfgm
+    fab verify_cfgm
+
+### 3.6 Provision the new collector nodes with old release
+Execute from **NEW_FAB_NODE**
     fab setup_collector
     fab verify_collector
     fab -R cfgm -- "contrail-status"   # Make sure database/config/collector services are up
