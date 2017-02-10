@@ -317,7 +317,7 @@ Execute from **NEW_FAB_NODE**
 ## 6 Upgrade Computes
 
 ### 6.1 Upgrade the compute nodes
-Upgrade the compute nodes, one by one make changes according to section 3.2, 3.3 and then reboot the compute node. Make sure not to reboot the compute node after upgrade before changing the discovery ip in config files
+Upgrade the compute nodes, one by one and then reboot the compute node. Make sure not to reboot the compute node after upgrade before changing the discovery ip in config files
 Execute from **NEW_FAB_NODE**
 
     fab upgrade_compute_node:<old_from_rel>,<path_to_new_package>,root@compute1
