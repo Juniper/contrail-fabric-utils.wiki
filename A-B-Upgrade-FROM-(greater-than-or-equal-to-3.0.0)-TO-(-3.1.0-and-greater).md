@@ -3,6 +3,8 @@ Contrail upgrade procedure to support roll back to old contrail CONTROLLER in ca
 
 This is achieved by provisioning new set of CONTROLLERs node with the new contrail release/build and then switching the XMPP connection of compute to new control node one by one.
 
+Backup/restore of Cassandra is based on http://datascale.io/cloning-cassandra-clusters-fast-way/
+
 
 ## Keywords: 
 
