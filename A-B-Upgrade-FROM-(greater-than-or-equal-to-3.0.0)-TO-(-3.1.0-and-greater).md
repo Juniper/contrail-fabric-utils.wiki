@@ -249,6 +249,7 @@ Execute from **NEW_FAB_NODE**
 
 ### 3.6 Provision the new collector nodes with old release
 Execute from **NEW_FAB_NODE**
+
     fab setup_collector
     fab verify_collector
     fab -R cfgm -- "contrail-status"   # Make sure database/config/collector services are up
