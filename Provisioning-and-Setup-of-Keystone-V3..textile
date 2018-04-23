@@ -8,7 +8,7 @@ KEYSTONE V3 PROVISION/SETUP STEPS;-
 
 
 3. Get a token for admin user with proper credentials
-
+```
 ADMIN_TOKEN=$(\
 curl http://localhost:5000/v3/auth/tokens \
     -s \
@@ -43,7 +43,7 @@ curl http://localhost:5000/v3/auth/tokens \
 }' | grep ^X-Subject-Token: | awk '{print $2}' )
 
 echo $ADMIN_TOKEN
-
+```
 
 4. With admin user token create admin_domain a new domain.
 
