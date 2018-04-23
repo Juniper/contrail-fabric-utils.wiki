@@ -46,7 +46,7 @@ echo $ADMIN_TOKEN
 ```
 
 4. With admin user token create admin_domain a new domain.
-
+```
 ID_ADMIN_DOMAIN=$(\
 curl http://localhost:5000/v3/domains \
     -s \
@@ -61,11 +61,11 @@ curl http://localhost:5000/v3/domains \
 }' | jq .domain.id | tr -d '"' )
 
 echo "ID of domain cloud: $ID_ADMIN_DOMAIN"
-
+```
 
 
 5. Create a user cloud_admin using admin token
-
+```
 ID_CLOUD_ADMIN=$(\
 curl http://localhost:5000/v3/users \
     -s \
@@ -83,12 +83,12 @@ curl http://localhost:5000/v3/users \
 }' | jq .user.id | tr -d '"' )
 
 echo "ID of user cloud_admin: $ID_CLOUD_ADMIN"
-
+```
 
 
 
 6. Get "administrator" role using admin token and then assign this role to cloud_admin on domain "admin_domain"
-
+```
 ADMIN_ROLE_ID=$(\
 curl http://localhost:5000/v3/roles?name=admin \
     -s \
@@ -104,7 +104,7 @@ curl -X PUT http://localhost:5000/v3/domains/${ID_ADMIN_DOMAIN}/users/${ID_CLOUD
 curl http://localhost:5000/v3/domains/${ID_ADMIN_DOMAIN}/users/${ID_CLOUD_ADMIN}/roles\
     -s \
     -H "X-Auth-Token: $ADMIN_TOKEN" | jq .roles
-
+```
 
 
 
